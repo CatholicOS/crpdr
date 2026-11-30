@@ -32,16 +32,16 @@ pope unambiguously:
 ## The identifier scheme (draft)
 
 ```
-rp:<name>-<roman-ordinal>        e.g. rp:leo-xiv, rp:john-paul-ii
-rp:peter                         (sole exception: Peter bears no ordinal)
+rp:<latin-name>-<roman-ordinal>  e.g. rp:leo-xiv, rp:ioannes-paulus-ii
+rp:petrus                        (sole exception: Peter bears no ordinal)
 ```
 
 Every identifier carries its ordinal — including sole holders of a name
-(`rp:francis-i`, `rp:lando-i`) — so that IDs never shift when a future pope
+(`rp:franciscus-i`, `rp:lando-i`) — so that IDs never shift when a future pope
 reuses a name: the *label* "Pope Francis" may one day become "Pope Francis I",
 but the *identifier* is immutable. Identity belongs to the **person**, not the
 pontificate: Benedict IX, who reigned three separate times, is one
-`rp:benedict-ix` with three pontificate records. The full proposal — grammar,
+`rp:benedictus-ix` with three pontificate records. The full proposal — grammar,
 date handling, the Peter exception, antipopes, and the open questions — is in
 [docs/schema-proposal.md](docs/schema-proposal.md). **All IDs are drafts
 pending committee review.**
@@ -50,7 +50,7 @@ pending committee review.**
 
 - [`data/pontiffs.json`](data/pontiffs.json) — the seed registry: 265 person
   records covering all 267 pontificates, each with its draft canonical ID,
-  regnal name and ordinal, aliases, secular name, birthplace with the ISO
+  regnal name (English and Latin) and ordinal, aliases, secular name, birthplace with the ISO
   3166-1 alpha-2 code of its modern country, dated pontificates (source
   strings verbatim plus parsed dates where unambiguous), and its
   `cdcf:person/` cross-reference.

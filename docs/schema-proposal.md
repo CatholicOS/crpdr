@@ -7,22 +7,26 @@ Repository and records the open questions the committee must decide.
 ## Identifier scheme
 
 ```
-rp:<name>-<roman-ordinal>        (general case)
-rp:peter                         (sole exception)
+rp:<latin-name>-<roman-ordinal>  (general case)
+rp:petrus                        (sole exception)
 ```
 
-Examples: `rp:linus-i`, `rp:gregory-i`, `rp:john-paul-ii`, `rp:benedict-xvi`,
-`rp:francis-i`, `rp:leo-xiv`, `rp:peter`.
+Examples: `rp:linus-i`, `rp:gregorius-i`, `rp:ioannes-paulus-ii`,
+`rp:benedictus-xvi`, `rp:franciscus-i`, `rp:leo-xiv`, `rp:petrus`.
 
 ### Rules
 
-1. **English name slugs**, following the Holy See's English reference table,
-   lowercased, hyphen-separated. English is the de-facto language of worldwide
-   technology standards, and the authoritative seed table is itself in English.
-   Latin and other-language labels belong in the data as attributes, not in
-   the ID.
+1. **Latin name slugs**, lowercased and hyphen-separated, from the Latin
+   form of the regnal name (`name_la`): `rp:ioannes-paulus-ii`,
+   `rp:gregorius-i`. Latin is the language in which the popes themselves
+   are named in the Church's own acts, and it is the language of the
+   identifiers of CRMEDR (`mr:0110-gregorius-x`) and of the sibling
+   registries (`doct:gregorius-magnus`, `book:missale-romanum`), so a pope
+   reads the same in every registry. The spelling rules (see "Latin names"
+   below) give each name one form. English and other-language labels
+   belong in the data as attributes (`label_en`), not in the ID.
 2. **Ordinal always present**, including names held by only one pope
-   (`rp:francis-i`, `rp:lando-i`). In actual usage a regnal name carries no
+   (`rp:franciscus-i`, `rp:lando-i`). In actual usage a regnal name carries no
    numeral until a later pope chooses the same name: Francis was never styled
    "Francis I" during his pontificate, just as Leo the Great was simply "Leo"
    until Leo II (682) retroactively made him "Leo I". A canonical identifier,
@@ -41,25 +45,46 @@ Examples: `rp:linus-i`, `rp:gregory-i`, `rp:john-paul-ii`, `rp:benedict-xvi`,
    ordinal "even for names held by only one pope, to guarantee forward
    stability". Labels remain free to track usage: `label_en` keeps the
    table's styling ("Francis"), and may one day become "Francis I" without
-   `rp:francis-i` moving.
-3. **The Peter exception.** `rp:peter` carries no ordinal: Peter is never
+   `rp:franciscus-i` moving.
+3. **The Peter exception.** `rp:petrus` carries no ordinal: Peter is never
    styled "Pope Peter" nor "Peter I" in any usage, ecclesial or common. The ID
-   remains stable regardless — a future Peter would be `rp:peter-ii`.
+   remains stable regardless — a future Peter would be `rp:petrus-ii`.
 4. **No honorific in the slug.** The `rp:` prefix (*Romani Pontifices* /
    Roman Pontiffs) already scopes the namespace; repeating "pope-" inside
    every identifier would be redundant. The cdcf-uri-scheme's
    `pope-{name}-{roman}` form is carried as the `cdcf_person` cross-reference.
-5. **Compound names hyphenate:** `rp:john-paul-i`, `rp:john-paul-ii`.
+5. **Compound names hyphenate:** `rp:ioannes-paulus-i`, `rp:ioannes-paulus-ii`.
 6. **Ordinals follow official numbering,** including historical skips (there
-   is no legitimate John XX; the sequence passes from `rp:john-xix` to
-   `rp:john-xxi`). CRPDR records the numbering as the Church uses it; it does
+   is no legitimate John XX; the sequence passes from `rp:ioannes-xix` to
+   `rp:ioannes-xxi`). CRPDR records the numbering as the Church uses it; it does
    not repair history.
+
+### Latin names
+
+`LATIN_NAMES` in `scripts/generate_seed.py` gives the Latin form of each of the
+81 English regnal names of the table, with its Latin variants (`aliases_la`):
+
+- **Classical spelling, `i` for consonantal `j`, `v` kept:** `Ioannes`,
+  `Iulius`, `Silverius`.
+- **The Martyrologium Romanum (2004) decides** wherever it names a pope, so
+  that a CRPDR ID matches the CRMEDR eulogy ID of the same pope: `Agapitus`
+  (not Agapetus), `Antherus`, `Bonifatius`, `Caelestinus`, `Callistus`,
+  `Eutychianus`, `Hadrianus`, `Nicolaus`, `Silvester`, `Soter`, `Xystus`,
+  `Zacharias`.
+- **One spelling per name across all its ordinals,** so the numbering still
+  lines up: Sixtus I–III are *Xystus* in the Martyrologium, so Sixtus IV and V
+  are `rp:xystus-iv` and `rp:xystus-v` (with "Sixtus" as a Latin alias); the
+  table's "Callistus I" and "Callixtus II/III" are all `rp:callistus-…`.
+- **The double-named popes keep the seed's choice** (open question 2):
+  `rp:anacletus-i`, `rp:miltiades-i`, `rp:adeodatus-i`, with Cletus,
+  Melchiades and Deusdedit as aliases, although the Martyrologium uses
+  Cletus and Deusdedit.
 
 ### Grammar (ABNF, per RFC 5234)
 
 ```abnf
 rp-id       = "rp:" pontiff-key
-pontiff-key = "peter" / named-key
+pontiff-key = "petrus" / named-key
 named-key   = name HYPHEN roman
 name        = name-seg *(HYPHEN name-seg)
 name-seg    = 1*ALPHA
@@ -80,17 +105,19 @@ ABNF (v0.3.0).
 One record per **person**; reigns are an attribute array, not separate
 identities. The forcing case is Benedict IX, who reigned three separate times
 (1032–1044, 1045, 1047–1048; table rows 145, 147, 150) and is **one**
-identifier, `rp:benedict-ix`, with three entries in `pontificates`. The
+identifier, `rp:benedictus-ix`, with three entries in `pontificates`. The
 registry therefore holds 265 person records covering 267 pontificates.
 
 ## Record schema
 
 ```jsonc
 {
-  "id": "rp:benedict-ix",
+  "id": "rp:benedictus-ix",
   "name": "Benedict",              // English regnal name, no ordinal
-  "ordinal": 9,                    // integer; null for rp:peter
-  "roman": "ix",                   // lowercase Roman numeral; null for rp:peter
+  "name_la": "Benedictus",         // Latin regnal name: the ID is minted from it
+  "aliases_la": [],                // Latin variants ("Sixtus" for Xystus)
+  "ordinal": 9,                    // integer; null for rp:petrus
+  "roman": "ix",                   // lowercase Roman numeral; null for rp:petrus
   "label_en": "Benedict IX",       // the source table's name, verbatim
   "aliases": [],                   // alternate names the table gives ("Cletus")
   "secular_name": "Theophylactus of Tusculum",  // null when the table is silent
@@ -163,12 +190,13 @@ The [cdcf-uri-scheme](https://github.com/xudonglab/cdcf-uri-scheme) (v0.3.0)
 already legislates papal slugs: §3.2 unifies them to `pope-{name}-{roman}`
 across the `cdcf:magisterium/` and `cdcf:person/` domains, and §3.6.1 mandates
 the ordinal even for sole name-holders — the same forward-stability reasoning
-as rule 2 above. CRPDR conforms to the spec's character set, English-name
-choice, and ordinal-always rule; each record carries the spec's form as a
-mechanical cross-reference (`rp:leo-xiv` ↔ `cdcf:person/pope-leo-xiv`).
+as rule 2 above. CRPDR conforms to the spec's character set and ordinal-always rule, and
+diverges from its English-name choice (rule 1); each record carries the
+spec's English form as a cross-reference, derived from the English `name`
+and the ordinal (`rp:ioannes-paulus-ii` ↔ `cdcf:person/pope-john-paul-ii`).
 
-**One deliberate divergence:** §3.6.1's blanket MUST implies `pope-peter-i`,
-which matches no usage. CRPDR mints `rp:peter`; its `cdcf_person`
+**A second divergence:** §3.6.1's blanket MUST implies `pope-peter-i`,
+which matches no usage. CRPDR mints `rp:petrus`; its `cdcf_person`
 cross-reference is provisionally `cdcf:person/pope-peter-i` until the
 exception proposed upstream is resolved.
 
@@ -186,11 +214,10 @@ exception proposed upstream is resolved.
    `rp:adeodatus-i` (the last forced by the table's own "Adeodatus II"),
    with the alternate name as an alias attribute. The table is also
    internally inconsistent in spelling: it prints "Callistus I" but
-   "Callixtus II" and "Callixtus III". The spellings are interchangeable
-   and may both serve as natural-language labels, but identifiers require
-   one consistent form, so the seed normalizes to `rp:callixtus-i`
-   (aligning with his successors), keeps the table's "Callistus I" verbatim
-   as `label_en`, and records "Callistus" as an alias. Committee to
+   "Callixtus II" and "Callixtus III". Identifiers require one consistent
+   form, so the seed mints the Martyrologium's Latin `rp:callistus-i`,
+   `-ii`, `-iii`, keeps the table's text verbatim as `label_en`, and
+   records "Callixtus" and "Calixtus" as Latin aliases. Committee to
    confirm.
 3. **Date-uncertainty representation.** Is raw-plus-parsed sufficient, or is
    a structured uncertainty type
@@ -211,21 +238,21 @@ exception proposed upstream is resolved.
 
    | Record | Enrichment | Grade | Basis |
    |---|---|---|---|
-   | `rp:peter` | `secular_name: "Simon"` | attested | Mt 16:17; Jn 1:42 — renamed by Christ, not at election; the table elsewhere fills the cell precisely when the pre-election name differs (first at John II/Mercurio, 533; John XIV and Sergius IV, both born Pietro, renamed out of reverence for the Apostle) |
-   | `rp:callixtus-i` | `birthplace: "Rome?"`, `IT` | conjectured | his recorded life unfolds in Rome, where he had been a slave; ID spelling normalized per open question n. 2 |
+   | `rp:petrus` | `secular_name: "Simon"` | attested | Mt 16:17; Jn 1:42 — renamed by Christ, not at election; the table elsewhere fills the cell precisely when the pre-election name differs (first at John II/Mercurio, 533; John XIV and Sergius IV, both born Pietro, renamed out of reverence for the Apostle) |
+   | `rp:callistus-i` | `birthplace: "Rome?"`, `IT` | conjectured | his recorded life unfolds in Rome, where he had been a slave; ID spelling normalized per open question n. 2 |
    | `rp:dionysius-i` | `birthplace: "Terranova da Sibari (Cosenza)?"`, `IT` | conjectured | local tradition; the town lies in the old Sybaris territory of Magna Graecia, consistent with his Greek origins (table: "Unknown") |
    | `rp:hormisdas-i` | `birthplace: "Frosinone"`, `IT` | attested | Liber Pontificalis: "natione Campanus, ex patre Iusto, de civitate Frusinone"; the table gives Frosinone for his son Silverius (n. 58) |
    | `rp:formosus-i` | `birthplace: "Rome?"`, `IT` | conjectured | table cell records his see at election ("Bishop of Portus"); "probably a native of Rome" (Catholic Encyclopedia) |
-   | `rp:benedict-viii` | `birthplace: "Rome?"`, `IT` | conjectured | "of Tusculum" is dynastic (Roman aristocracy), not natal; Tusculum a less attested alternative |
-   | `rp:john-xix` | `birthplace: "Rome?"`, `IT` | conjectured | brother of Benedict VIII; "dei conti di Tuscolo" is dynastic |
-   | `rp:benedict-ix` | `birthplace: "Rome?"`, `IT` | conjectured | reconstruction from the Tusculan family's Roman position (son of Alberic III); covers all three pontificates |
-   | `rp:stephen-ix` | `birthplace: "Lorraine?"`, `FR` | conjectured | region only, no town documented; core historical Lorraine lies in modern France (Grand Est) |
-   | `rp:callixtus-ii` | `birthplace: "Quingey"`, `FR` | attested | traditionally accepted, specific and consistently recorded; "Guy of Burgundy" = County of Burgundy (Franche-Comté) |
+   | `rp:benedictus-viii` | `birthplace: "Rome?"`, `IT` | conjectured | "of Tusculum" is dynastic (Roman aristocracy), not natal; Tusculum a less attested alternative |
+   | `rp:ioannes-xix` | `birthplace: "Rome?"`, `IT` | conjectured | brother of Benedict VIII; "dei conti di Tuscolo" is dynastic |
+   | `rp:benedictus-ix` | `birthplace: "Rome?"`, `IT` | conjectured | reconstruction from the Tusculan family's Roman position (son of Alberic III); covers all three pontificates |
+   | `rp:stephanus-ix` | `birthplace: "Lorraine?"`, `FR` | conjectured | region only, no town documented; core historical Lorraine lies in modern France (Grand Est) |
+   | `rp:callistus-ii` | `birthplace: "Quingey"`, `FR` | attested | traditionally accepted, specific and consistently recorded; "Guy of Burgundy" = County of Burgundy (Franche-Comté) |
    | `rp:damasus-ii` | `birth_country: "DE"` | attested | Liber Pontificalis: "natione Noricus, qui alio vocabulo Bayuuarius dicitur" — born Poppo at Pildenau in Bavaria (table: "Tyrol", his see of Brixen) |
-   | `rp:benedict-xv` | `birthplace: "Genoa"`, `IT` | attested | the Holy See's own biography gives Genoa — the blank table cell is evidently an oversight |
+   | `rp:benedictus-xv` | `birthplace: "Genoa"`, `IT` | attested | the Holy See's own biography gives Genoa — the blank table cell is evidently an oversight |
 
-   A note without a value change remains on `rp:theodore-i` (Jerusalem: no
-   covering ISO code); `rp:peter`'s note also covers his null
+   A note without a value change remains on `rp:theodorus-i` (Jerusalem: no
+   covering ISO code); `rp:petrus`'s note also covers his null
    `birth_country` (Bethsaida's modern attribution is contested). With
    these enrichments every record carries a birthplace value; the only
    `birth_country` nulls are Peter, Theodore I, and Conon (table:

@@ -72,18 +72,21 @@ class SplitName(unittest.TestCase):
 
 class MakeId(unittest.TestCase):
     def test_ordinary(self):
-        self.assertEqual(gs.make_id("Benedict", "xvi"), "rp:benedict-xvi")
+        self.assertEqual(gs.make_id("Benedictus", "xvi"), "rp:benedictus-xvi")
 
     def test_compound(self):
-        self.assertEqual(gs.make_id("John Paul", "ii"), "rp:john-paul-ii")
+        self.assertEqual(gs.make_id("Ioannes Paulus", "ii"),
+                         "rp:ioannes-paulus-ii")
 
     def test_peter_bare(self):
-        self.assertEqual(gs.make_id("Peter", None), "rp:peter")
+        self.assertEqual(gs.make_id("Petrus", None), "rp:petrus")
 
     def test_ids_match_grammar(self):
-        for i in ("rp:peter", "rp:john-paul-ii", "rp:lando-i", "rp:leo-xiv"):
+        for i in ("rp:petrus", "rp:ioannes-paulus-ii", "rp:lando-i",
+                  "rp:leo-xiv"):
             self.assertTrue(gs.ID_RE.fullmatch(i), i)
-        for i in ("rp:francis", "rp:Pope-Leo-XIV", "rp:leo-", "leo-xiv"):
+        for i in ("rp:franciscus", "rp:peter", "rp:Pope-Leo-XIV", "rp:leo-",
+                  "leo-xiv"):
             self.assertFalse(gs.ID_RE.fullmatch(i), i)
 
 
@@ -166,7 +169,7 @@ class BuildPersons(unittest.TestCase):
             self.assertTrue(gs.ID_RE.fullmatch(i), i)
 
     def test_peter(self):
-        p = self.by_id["rp:peter"]
+        p = self.by_id["rp:petrus"]
         self.assertIsNone(p["ordinal"])
         self.assertIsNone(p["roman"])
         self.assertEqual(p["cdcf_person"], "cdcf:person/pope-peter-i")
@@ -174,41 +177,41 @@ class BuildPersons(unittest.TestCase):
         self.assertEqual(p["pontificates"][0]["end_alternates"], ["0064", "0067"])
 
     def test_peter_secular_name_enrichment(self):
-        p = self.by_id["rp:peter"]
+        p = self.by_id["rp:petrus"]
         self.assertEqual(p["secular_name"], "Simon")
         self.assertIn("Mt 16:17", p["note"])
         self.assertIn("Christ's act", p["note"])
 
     def test_notes_only_on_documented_enrichments(self):
         self.assertEqual(sorted(q["id"] for q in self.persons if "note" in q),
-                         ["rp:benedict-ix", "rp:benedict-viii",
-                          "rp:benedict-xv", "rp:callixtus-i",
-                          "rp:callixtus-ii", "rp:damasus-ii",
+                         ["rp:benedictus-ix", "rp:benedictus-viii",
+                          "rp:benedictus-xv", "rp:callistus-i",
+                          "rp:callistus-ii", "rp:damasus-ii",
                           "rp:dionysius-i", "rp:formosus-i", "rp:hormisdas-i",
-                          "rp:john-xix", "rp:peter", "rp:stephen-ix",
-                          "rp:theodore-i"])
+                          "rp:ioannes-xix", "rp:petrus", "rp:stephanus-ix",
+                          "rp:theodorus-i"])
 
     def test_tusculan_popes_conjectural_rome(self):
-        for pid in ("rp:benedict-viii", "rp:john-xix", "rp:benedict-ix"):
+        for pid in ("rp:benedictus-viii", "rp:ioannes-xix", "rp:benedictus-ix"):
             p = self.by_id[pid]
             self.assertEqual(p["birthplace"], "Rome?", pid)
             self.assertEqual(p["birth_country"], "IT", pid)
             self.assertIn("dynastic", p["note"], pid)
 
     def test_stephen_ix_regional_conjecture(self):
-        p = self.by_id["rp:stephen-ix"]
+        p = self.by_id["rp:stephanus-ix"]
         self.assertEqual(p["birthplace"], "Lorraine?")
         self.assertEqual(p["birth_country"], "FR")
         self.assertIn("conjecture", p["note"])
 
     def test_callixtus_ii_traditional_birthplace(self):
-        p = self.by_id["rp:callixtus-ii"]
+        p = self.by_id["rp:callistus-ii"]
         self.assertEqual(p["birthplace"], "Quingey")  # traditional: no '?'
         self.assertEqual(p["birth_country"], "FR")
         self.assertIn("County of Burgundy", p["note"])
 
     def test_benedict_xv_attested_birthplace(self):
-        p = self.by_id["rp:benedict-xv"]
+        p = self.by_id["rp:benedictus-xv"]
         self.assertEqual(p["birthplace"], "Genoa")  # attested: no '?'
         self.assertEqual(p["birth_country"], "IT")
         self.assertIn("oversight", p["note"])
@@ -223,22 +226,57 @@ class BuildPersons(unittest.TestCase):
         self.assertIn("Silverius", p["note"])
 
     def test_callixtus_i_conjectural_birthplace_enrichment(self):
-        p = self.by_id["rp:callixtus-i"]
+        p = self.by_id["rp:callistus-i"]
         self.assertEqual(p["birthplace"], "Rome?")
         self.assertEqual(p["birth_country"], "IT")
         self.assertIn("slave", p["note"])
         self.assertIn("conjecture", p["note"])
 
-    def test_callixtus_spelling_normalized_in_id(self):
+    def test_callistus_one_latin_spelling_in_ids(self):
         # the table prints "Callistus I" but "Callixtus II/III"; IDs need
-        # one spelling, so rp:callixtus-i aligns with its successors
-        self.assertNotIn("rp:callistus-i", self.by_id)
-        p = self.by_id["rp:callixtus-i"]
+        # one spelling, the Martyrologium's Latin "Callistus", for all three
+        for pid in ("rp:callistus-i", "rp:callistus-ii", "rp:callistus-iii"):
+            self.assertIn(pid, self.by_id)
+        self.assertFalse([i for i in self.by_id if "callixtus" in i])
+        p = self.by_id["rp:callistus-i"]
         self.assertEqual(p["name"], "Callixtus")
+        self.assertEqual(p["name_la"], "Callistus")
         self.assertEqual(p["label_en"], "Callistus I")   # table verbatim
         self.assertEqual(p["aliases"], ["Callistus"])
+        self.assertEqual(p["aliases_la"], ["Callixtus", "Calixtus"])
         self.assertEqual(p["cdcf_person"], "cdcf:person/pope-callixtus-i")
-        self.assertIn("consistency", p["note"])
+        self.assertIn("Martyrologium", p["note"])
+
+    def test_xystus_one_latin_spelling_in_ids(self):
+        ids = [i for i in self.by_id if i.startswith("rp:xystus-")]
+        self.assertEqual(sorted(ids), ["rp:xystus-i", "rp:xystus-ii",
+                                       "rp:xystus-iii", "rp:xystus-iv",
+                                       "rp:xystus-v"])
+        self.assertEqual(self.by_id["rp:xystus-v"]["label_en"], "Sixtus V")
+        self.assertEqual(self.by_id["rp:xystus-v"]["aliases_la"], ["Sixtus"])
+
+    def test_every_regnal_name_has_a_latin_form(self):
+        names = {p["name"] for p in self.persons}
+        self.assertEqual(names, set(gs.LATIN_NAMES))
+
+    def test_ids_are_minted_from_the_latin_name(self):
+        for p in self.persons:
+            self.assertEqual(p["id"], gs.make_id(p["name_la"], p["roman"]),
+                             p["id"])
+
+    def test_latin_ids_match_crmedr_spellings(self):
+        # the Martyrologium Romanum's eulogy IDs (CRMEDR) for the same popes
+        for pid in ("rp:petrus", "rp:agapitus-i", "rp:bonifatius-iv",
+                    "rp:caelestinus-i", "rp:hadrianus-iii", "rp:iulius-i",
+                    "rp:ioannes-xxiii", "rp:nicolaus-i", "rp:silvester-i",
+                    "rp:gregorius-vii", "rp:pius-x", "rp:xystus-ii"):
+            self.assertIn(pid, self.by_id)
+
+    def test_cdcf_slugs_stay_english(self):
+        self.assertEqual(self.by_id["rp:ioannes-paulus-ii"]["cdcf_person"],
+                         "cdcf:person/pope-john-paul-ii")
+        self.assertEqual(self.by_id["rp:franciscus-i"]["cdcf_person"],
+                         "cdcf:person/pope-francis-i")
 
     def test_dionysius_i_conjectural_birthplace_enrichment(self):
         p = self.by_id["rp:dionysius-i"]
@@ -249,12 +287,13 @@ class BuildPersons(unittest.TestCase):
         self.assertIn("Magna Graecia", p["note"])
 
     def test_sole_holders_get_ordinal_i(self):
-        for pid in ("rp:francis-i", "rp:lando-i", "rp:linus-i", "rp:mark-i"):
+        for pid in ("rp:franciscus-i", "rp:lando-i", "rp:linus-i",
+                    "rp:marcus-i"):
             self.assertIn(pid, self.by_id)
-        self.assertNotIn("rp:francis", self.by_id)
+        self.assertNotIn("rp:franciscus", self.by_id)
 
     def test_benedict_ix_one_person_three_pontificates(self):
-        p = self.by_id["rp:benedict-ix"]
+        p = self.by_id["rp:benedictus-ix"]
         self.assertEqual([q["number"] for q in p["pontificates"]], [145, 147, 150])
         self.assertEqual(p["ordinal"], 9)
 
@@ -265,9 +304,9 @@ class BuildPersons(unittest.TestCase):
 
     def test_numbering_skips_preserved(self):
         # there is no legitimate John XX: xix and xxi exist, xx must not
-        self.assertIn("rp:john-xix", self.by_id)
-        self.assertIn("rp:john-xxi", self.by_id)
-        self.assertNotIn("rp:john-xx", self.by_id)
+        self.assertIn("rp:ioannes-xix", self.by_id)
+        self.assertIn("rp:ioannes-xxi", self.by_id)
+        self.assertNotIn("rp:ioannes-xx", self.by_id)
 
     def test_reigning_pope_open_ended(self):
         p = self.by_id["rp:leo-xiv"]
@@ -278,7 +317,7 @@ class BuildPersons(unittest.TestCase):
         self.assertEqual(p["pontificates"][0]["start_inaugurated"], "2025-05-18")
 
     def test_modern_double_date(self):
-        p = self.by_id["rp:francis-i"]
+        p = self.by_id["rp:franciscus-i"]
         pont = p["pontificates"][0]
         self.assertEqual(pont["start_raw"], "13,19.III.2013")
         self.assertEqual(pont["start_elected"], "2013-03-13")
@@ -288,7 +327,7 @@ class BuildPersons(unittest.TestCase):
     def test_cdcf_cross_reference(self):
         self.assertEqual(self.by_id["rp:leo-xiv"]["cdcf_person"],
                          "cdcf:person/pope-leo-xiv")
-        self.assertEqual(self.by_id["rp:john-paul-ii"]["cdcf_person"],
+        self.assertEqual(self.by_id["rp:ioannes-paulus-ii"]["cdcf_person"],
                          "cdcf:person/pope-john-paul-ii")
 
 
@@ -309,10 +348,10 @@ class BirthCountry(unittest.TestCase):
                 self.assertRegex(code, r"^[A-Z]{2}$")
 
     def test_modern_birthplaces(self):
-        expected = {"rp:leo-xiv": "US", "rp:francis-i": "AR",
-                    "rp:john-paul-ii": "PL", "rp:benedict-xvi": "DE",
-                    "rp:adrian-vi": "NL", "rp:adrian-iv": "GB",
-                    "rp:john-xxi": "PT", "rp:alexander-vi": "ES",
+        expected = {"rp:leo-xiv": "US", "rp:franciscus-i": "AR",
+                    "rp:ioannes-paulus-ii": "PL", "rp:benedictus-xvi": "DE",
+                    "rp:hadrianus-vi": "NL", "rp:hadrianus-iv": "GB",
+                    "rp:ioannes-xxi": "PT", "rp:alexander-vi": "ES",
                     "rp:leo-xiii": "IT"}
         for pid, code in expected.items():
             self.assertEqual(self.by_id[pid]["birth_country"], code, pid)
@@ -320,20 +359,20 @@ class BirthCountry(unittest.TestCase):
     def test_regional_and_interpreted_birthplaces(self):
         expected = {"rp:victor-i": "TN",       # "Africa" -> Carthaginian heartland
                     "rp:caius-i": "HR",        # Dalmatia
-                    "rp:gregory-iii": "SY",    # Syria
+                    "rp:gregorius-iii": "SY",    # Syria
                     "rp:hilarius-i": "IT",     # Sardinia
                     "rp:liberius-i": "IT",     # "Romano"
-                    "rp:john-xii": "IT",       # "Counts of Tusculum"
-                    "rp:innocent-v": "FR",     # Savoy (Tarentaise)
-                    "rp:martin-iv": "FR"}      # table: "France"
+                    "rp:ioannes-xii": "IT",       # "Counts of Tusculum"
+                    "rp:innocentius-v": "FR",     # Savoy (Tarentaise)
+                    "rp:martinus-iv": "FR"}      # table: "France"
         for pid, code in expected.items():
             self.assertEqual(self.by_id[pid]["birth_country"], code, pid)
 
     def test_contested_or_nonplace_null_with_note(self):
-        peter = self.by_id["rp:peter"]
+        peter = self.by_id["rp:petrus"]
         self.assertIsNone(peter["birth_country"])
         self.assertIn("contested", peter["note"])
-        theodore = self.by_id["rp:theodore-i"]
+        theodore = self.by_id["rp:theodorus-i"]
         self.assertIsNone(theodore["birth_country"])
         self.assertIn("Jerusalem", theodore["note"])
 
@@ -355,7 +394,7 @@ class BirthCountry(unittest.TestCase):
         # contested (Peter, Theodore I) and Conon's "Unknown" stay null
         nulls = sorted(p["id"] for p in self.persons
                        if p["birth_country"] is None)
-        self.assertEqual(nulls, ["rp:conon-i", "rp:peter", "rp:theodore-i"])
+        self.assertEqual(nulls, ["rp:conon-i", "rp:petrus", "rp:theodorus-i"])
         self.assertEqual(self.by_id["rp:conon-i"]["birthplace"], "Unknown")
         # no record is left without a birthplace value at all
         self.assertTrue(all(p["birthplace"] for p in self.persons))
@@ -377,9 +416,9 @@ class RenderMarkdown(unittest.TestCase):
         self.assertEqual(numbers, list(range(1, 268)))
 
     def test_first_and_last_rows(self):
-        self.assertIn("| 1 | `rp:peter` | Peter |  | 64 or 67 | Simon "
+        self.assertIn("| 1 | `rp:petrus` | Petrus | Peter |  | 64 or 67 | Simon "
                       "| Bethsaida of Galilee |  |", self.md)
-        self.assertIn("| 267 | `rp:leo-xiv` | Leo XIV | 8,18.V.2025 |  "
+        self.assertIn("| 267 | `rp:leo-xiv` | Leo XIV | Leo XIV | 8,18.V.2025 |  "
                       "| Robert Francis Prevost | Chicago | US |", self.md)
 
     def test_intro_explains_country_column(self):
@@ -395,19 +434,21 @@ class RenderMarkdown(unittest.TestCase):
         self.assertIn("unlike labels", self.md)
 
     def test_benedict_ix_id_repeats_per_pontificate(self):
-        self.assertEqual(self.md.count("`rp:benedict-ix`"), 3)
+        self.assertEqual(self.md.count("`rp:benedictus-ix`"), 3)
 
     def test_conjectural_rome_rows(self):
         # Callixtus I, Formosus, Benedict VIII, John XIX, Benedict IX x3
         self.assertEqual(self.md.count("| Rome? | IT |"), 7)
 
     def test_orthography_footnote(self):
-        self.assertIn("rp:callixtus-i", self.md)
+        self.assertIn("rp:callistus-iii", self.md)
+        self.assertIn("rp:xystus-iv", self.md)
         self.assertIn("Orthography", self.md)
         self.assertIn("Callistus I", self.md)  # label stays table-verbatim
 
     def test_dates_are_verbatim_raw_strings(self):
-        self.assertIn("| 266 | `rp:francis-i` | Francis | 13,19.III.2013 "
+        self.assertIn("| 266 | `rp:franciscus-i` | Franciscus I | Francis "
+                      "| 13,19.III.2013 "
                       "| 21.IV.2025 |", self.md)
 
     def test_intro_states_counts_and_draft_status(self):
