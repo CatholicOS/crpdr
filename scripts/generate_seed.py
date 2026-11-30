@@ -29,7 +29,7 @@ ROMAN_CHARS = set("IVXLCDM")
 ROMAN_VALUES = {"i": 1, "v": 5, "x": 10, "l": 50, "c": 100, "d": 500, "m": 1000}
 
 # The ID grammar (docs/schema-proposal.md §grammar): every minted ID must match.
-ID_RE = re.compile(r"^rp:(peter|[a-z]+(-[a-z]+)*-[ivxlcdm]+)$")
+ID_RE = re.compile(r"^rp:(petrus|[a-z]+(-[a-z]+)*-[ivxlcdm]+)$")
 
 # Popes the source table lists under two names, plus spelling
 # normalizations required for ID consistency. Canonical name first (the
@@ -45,11 +45,103 @@ ALIASES = {
     "Callistus I": ("Callixtus I", ["Callistus"]),
 }
 
+# Latin form of each regnal name, keyed by the English name as split from the
+# source table (after ALIASES), with its Latin variants. Identifiers are minted
+# from the Latin form (docs/schema-proposal.md, "Latin names"), for
+# consistency with CRMEDR and the sibling registries: where the Martyrologium
+# Romanum (2004) names a pope, its spelling is used (Agapitus, Antherus,
+# Bonifatius, Caelestinus, Callistus, Hadrianus, Soter, Silvester, Xystus...),
+# and each name keeps one spelling across all its ordinals, so the numbering
+# still lines up (Xystus I-V, Callistus I-III). The labels stay English.
+LATIN_NAMES = {
+    "Adeodatus": ("Adeodatus", ["Deusdedit"]),
+    "Adrian": ("Hadrianus", ["Adrianus"]),
+    "Agapetus": ("Agapitus", ["Agapetus"]),
+    "Agatho": ("Agatho", []),
+    "Alexander": ("Alexander", []),
+    "Anacletus": ("Anacletus", ["Cletus"]),
+    "Anastasius": ("Anastasius", []),
+    "Anicetus": ("Anicetus", []),
+    "Anterus": ("Antherus", ["Anterus"]),
+    "Benedict": ("Benedictus", []),
+    "Boniface": ("Bonifatius", ["Bonifacius"]),
+    "Caius": ("Caius", ["Gaius"]),
+    "Callixtus": ("Callistus", ["Callixtus", "Calixtus"]),
+    "Celestine": ("Caelestinus", ["Coelestinus"]),
+    "Clement": ("Clemens", []),
+    "Conon": ("Conon", []),
+    "Constantine": ("Constantinus", []),
+    "Cornelius": ("Cornelius", []),
+    "Damasus": ("Damasus", []),
+    "Dionysius": ("Dionysius", []),
+    "Donus": ("Donus", ["Domnus"]),
+    "Eleutherius": ("Eleutherius", []),
+    "Eugene": ("Eugenius", []),
+    "Eusebius": ("Eusebius", []),
+    "Eutichianus": ("Eutychianus", ["Eutichianus"]),
+    "Evaristus": ("Evaristus", []),
+    "Fabian": ("Fabianus", []),
+    "Felix": ("Felix", []),
+    "Formosus": ("Formosus", []),
+    "Francis": ("Franciscus", []),
+    "Gelasius": ("Gelasius", []),
+    "Gregory": ("Gregorius", []),
+    "Hilarius": ("Hilarius", ["Hilarus"]),
+    "Honorius": ("Honorius", []),
+    "Hormisdas": ("Hormisdas", []),
+    "Hyginus": ("Hyginus", []),
+    "Innocent": ("Innocentius", []),
+    "John": ("Ioannes", []),
+    "John Paul": ("Ioannes Paulus", []),
+    "Julius": ("Iulius", []),
+    "Lando": ("Lando", []),
+    "Leo": ("Leo", []),
+    "Liberius": ("Liberius", []),
+    "Linus": ("Linus", []),
+    "Lucius": ("Lucius", []),
+    "Marcellinus": ("Marcellinus", []),
+    "Marcellus": ("Marcellus", []),
+    "Marinus": ("Marinus", []),
+    "Mark": ("Marcus", []),
+    "Martin": ("Martinus", []),
+    "Miltiades": ("Miltiades", ["Melchiades"]),
+    "Nicholas": ("Nicolaus", []),
+    "Paschal": ("Paschalis", []),
+    "Paul": ("Paulus", []),
+    "Pelagius": ("Pelagius", []),
+    "Peter": ("Petrus", []),
+    "Pius": ("Pius", []),
+    "Pontianus": ("Pontianus", []),
+    "Romanus": ("Romanus", []),
+    "Sabinian": ("Sabinianus", []),
+    "Sergius": ("Sergius", []),
+    "Severinus": ("Severinus", []),
+    "Silverius": ("Silverius", []),
+    "Simplicius": ("Simplicius", []),
+    "Siricius": ("Siricius", []),
+    "Sisinnius": ("Sisinnius", []),
+    "Sixtus": ("Xystus", ["Sixtus"]),
+    "Soterus": ("Soter", ["Soterus"]),
+    "Stephen": ("Stephanus", []),
+    "Sylvester": ("Silvester", ["Sylvester"]),
+    "Symmachus": ("Symmachus", []),
+    "Telesphorus": ("Telesphorus", []),
+    "Theodore": ("Theodorus", []),
+    "Urban": ("Urbanus", []),
+    "Valentine": ("Valentinus", []),
+    "Victor": ("Victor", []),
+    "Vigilius": ("Vigilius", []),
+    "Vitalian": ("Vitalianus", []),
+    "Zachary": ("Zacharias", []),
+    "Zephyrinus": ("Zephyrinus", []),
+    "Zosimus": ("Zosimus", []),
+}
+
 # Enrichments beyond the source table, applied after transcription and
 # flagged in the emitted record's `note` field (docs/schema-proposal.md,
 # open questions). The seed otherwise transcribes the table verbatim.
 ENRICHMENTS = {
-    "rp:peter": {
+    "rp:petrus": {
         "secular_name": "Simon",
         "note": ("secular_name is an enrichment: the source table leaves the "
                  "cell blank, presumably because Peter's renaming (Mt 16:17; "
@@ -59,19 +151,19 @@ ENRICHMENTS = {
                  "the site of Bethsaida, northeast of the Sea of Galilee, "
                  "lies in territory whose modern attribution is contested."),
     },
-    "rp:callixtus-i": {
+    "rp:callistus-i": {
         "birthplace": "Rome?",
         "birth_country": "IT",
         "note": ("birthplace and birth_country are an enrichment: the source "
                  "table leaves the cell blank. Rome is a conjecture — marked "
                  "'?' as presumption, not attestation — since his recorded "
                  "life unfolds there, where he had been a slave (of "
-                 "Carpophorus) before his ordination. The ID's 'Callixtus' "
-                 "spelling is a normalization for consistency with Callixtus "
-                 "II and III: the table prints 'Callistus I' (kept verbatim "
-                 "as label_en) but 'Callixtus' for his successors; the "
-                 "spellings are interchangeable, and 'Callistus' is kept as "
-                 "an alias."),
+                 "Carpophorus) before his ordination. The table prints "
+                 "'Callistus I' (kept verbatim as label_en) but 'Callixtus' "
+                 "for his successors; the spellings are interchangeable. The "
+                 "ID uses the Latin 'Callistus' of the Martyrologium Romanum "
+                 "for all three, with 'Callixtus' and 'Calixtus' kept as "
+                 "Latin aliases."),
     },
     "rp:hormisdas-i": {
         "birthplace": "Frosinone",
@@ -94,11 +186,11 @@ ENRICHMENTS = {
                  "the old Sybaris territory of Magna Graecia, consistent "
                  "with his Greek origins."),
     },
-    "rp:theodore-i": {
+    "rp:theodorus-i": {
         "note": ("birth_country is null: ISO 3166-1 assigns no code covering "
                  "Jerusalem's internationally special status."),
     },
-    "rp:benedict-viii": {
+    "rp:benedictus-viii": {
         "birthplace": "Rome?",
         "birth_country": "IT",
         "note": ("birthplace and birth_country are an enrichment: the source "
@@ -108,7 +200,7 @@ ENRICHMENTS = {
                  "marked '?' — with Tusculum a less securely attested "
                  "alternative."),
     },
-    "rp:john-xix": {
+    "rp:ioannes-xix": {
         "birthplace": "Rome?",
         "birth_country": "IT",
         "note": ("birthplace and birth_country are an enrichment: the source "
@@ -118,7 +210,7 @@ ENRICHMENTS = {
                  "brother of Benedict VIII, of the Roman-based Tusculan "
                  "dynasty."),
     },
-    "rp:benedict-ix": {
+    "rp:benedictus-ix": {
         "birthplace": "Rome?",
         "birth_country": "IT",
         "note": ("birthplace and birth_country are an enrichment covering "
@@ -129,7 +221,7 @@ ENRICHMENTS = {
                  "III, nephew of Benedict VIII and John XIX), not a "
                  "contemporary record."),
     },
-    "rp:stephen-ix": {
+    "rp:stephanus-ix": {
         "birthplace": "Lorraine?",
         "birth_country": "FR",
         "note": ("birthplace and birth_country are an enrichment: the source "
@@ -141,7 +233,7 @@ ENRICHMENTS = {
                  "Est), though Lotharingia at large spanned several modern "
                  "countries."),
     },
-    "rp:callixtus-ii": {
+    "rp:callistus-ii": {
         "birthplace": "Quingey",
         "birth_country": "FR",
         "note": ("birthplace and birth_country are an enrichment: the source "
@@ -151,7 +243,7 @@ ENRICHMENTS = {
                  "Burgundy (Franche-Comté), not the Duchy; Quingey is today "
                  "in the Doubs, France."),
     },
-    "rp:benedict-xv": {
+    "rp:benedictus-xv": {
         "birthplace": "Genoa",
         "birth_country": "IT",
         "note": ("birthplace and birth_country are an enrichment: the source "
@@ -347,7 +439,8 @@ def build_persons(rows):
             roman_final = None
         else:
             roman_final = roman or "i"
-        pid = make_id(name, roman_final)
+        name_la, aliases_la = LATIN_NAMES[name]
+        pid = make_id(name_la, roman_final)
         pont = {"number": number,
                 "start_raw": cells[2] or None,
                 "end_raw": cells[3] or None}
@@ -361,6 +454,8 @@ def build_persons(rows):
             persons[pid] = {
                 "id": pid,
                 "name": name,
+                "name_la": name_la,
+                "aliases_la": aliases_la,
                 "ordinal": roman_to_int(roman_final) if roman_final else None,
                 "roman": roman_final,
                 "label_en": label,
@@ -371,10 +466,11 @@ def build_persons(rows):
                                  else None,
                 "century": int(cells[6]) if cells[6] else None,
                 "pontificates": [pont],
+                # cdcf-uri-scheme slugs stay English (its own scheme);
                 # provisional for Peter: cdcf-uri-scheme §3.6.1 mandates the
                 # ordinal; a Peter exception is proposed upstream
-                "cdcf_person": ("cdcf:person/pope-peter-i" if pid == "rp:peter"
-                                else "cdcf:person/pope-" + pid[len("rp:"):]),
+                "cdcf_person": "cdcf:person/pope-" + make_id(
+                    name, roman_final or "i")[len("rp:"):],
             }
             order.append(pid)
     for pid, extra in ENRICHMENTS.items():
@@ -418,10 +514,10 @@ def render_markdown(persons):
         "repeats his ID. Dates are the source table's strings verbatim — the "
         "parsed forms are in [`data/pontiffs.json`](../data/pontiffs.json). "
         "Identifiers carry their Roman-numeral ordinal even where the "
-        "`Papal name` label is bare (`rp:francis-i` — \"Francis\"): usage "
+        "`Papal name` label is bare (`rp:franciscus-i` — \"Francis\"): usage "
         "attaches \"I\" to a regnal name only once a later pope takes the "
         "same name, and identifiers, unlike labels, must not change when "
-        "that happens — so the ordinal is minted from the start, `rp:peter` "
+        "that happens — so the ordinal is minted from the start, `rp:petrus` "
         "being the sole exception. All IDs are drafts pending committee "
         "review ([schema proposal](../docs/schema-proposal.md)).",
         "",
@@ -444,25 +540,31 @@ def render_markdown(persons):
         "contested — the mapping policy and per-record notes are in the "
         "schema proposal and in `data/pontiffs.json`).",
         "",
-        "| N | ID | Papal name | Beginning of pontificate "
+        "| N | ID | Latin name | Papal name | Beginning of pontificate "
         "| End of pontificate | Secular name | Birth | Country |",
-        "| --- | --- | --- | --- | --- | --- | --- | --- |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     for number, p, pont in rows:
-        lines.append("| {} | `{}` | {} | {} | {} | {} | {} | {} |".format(
-            number, p["id"], p["label_en"],
+        latin = p["name_la"] + (" " + p["roman"].upper() if p["roman"]
+                                else "")
+        lines.append("| {} | `{}` | {} | {} | {} | {} | {} | {} | {} |".format(
+            number, p["id"], latin, p["label_en"],
             pont["start_raw"] or "", pont["end_raw"] or "",
             p["secular_name"] or "", p["birthplace"] or "",
             p["birth_country"] or ""))
     lines += [
         "",
-        "**Orthography.** The source table prints \"Callistus I\" but "
-        "\"Callixtus II\" and \"Callixtus III\". The two spellings are "
-        "interchangeable in natural language and may both serve as labels, "
-        "but identifiers require one consistent form: the registry "
-        "therefore mints `rp:callixtus-i` alongside `rp:callixtus-ii` and "
-        "`rp:callixtus-iii`, keeping \"Callistus\" as an alias. The "
-        "`Papal name` column remains the table's verbatim text.",
+        "**Orthography.** Identifiers are minted from the Latin form of "
+        "the regnal name (the `Latin name` column), for consistency with "
+        "CRMEDR and the sibling registries; the `Papal name` column remains "
+        "the table's verbatim English text. Where the Martyrologium Romanum "
+        "(2004) names a pope, its spelling is used, and each name keeps one "
+        "spelling across all its ordinals: the table prints \"Callistus I\" "
+        "but \"Callixtus II\" and \"Callixtus III\", and the registry mints "
+        "`rp:callistus-i`, `rp:callistus-ii` and `rp:callistus-iii`; the "
+        "Martyrologium writes \"Xystus\" for Sixtus I–III, so Sixtus IV and V "
+        "are `rp:xystus-iv` and `rp:xystus-v`. The other spellings are kept "
+        "as Latin aliases in `data/pontiffs.json`.",
     ]
     return "\n".join(lines) + "\n"
 
@@ -488,7 +590,7 @@ def main():
                      "Pontiffs, generated from the Holy See's reference table "
                      "(see data/source/README.md). All IDs are drafts pending "
                      "committee review (docs/schema-proposal.md)."),
-        "id_scheme": "rp:<name>-<roman> (sole exception: rp:peter)",
+        "id_scheme": "rp:<latin-name>-<roman> (sole exception: rp:petrus)",
         "source": {"url": SOURCE_URL, "retrieved": SOURCE_RETRIEVED},
         "person_count": len(persons),
         "pontificate_count": len(rows),

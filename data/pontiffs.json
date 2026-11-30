@@ -1,6 +1,6 @@
 {
   "$comment": "CRPDR seed registry: draft canonical IDs for the Roman Pontiffs, generated from the Holy See's reference table (see data/source/README.md). All IDs are drafts pending committee review (docs/schema-proposal.md).",
-  "id_scheme": "rp:<name>-<roman> (sole exception: rp:peter)",
+  "id_scheme": "rp:<latin-name>-<roman> (sole exception: rp:petrus)",
   "source": {
     "url": "https://www.vatican.va/content/vatican/en/holy-father.html",
     "retrieved": "2026-07-31"
@@ -9,8 +9,10 @@
   "pontificate_count": 267,
   "entries": [
     {
-      "id": "rp:peter",
+      "id": "rp:petrus",
       "name": "Peter",
+      "name_la": "Petrus",
+      "aliases_la": [],
       "ordinal": null,
       "roman": null,
       "label_en": "Peter",
@@ -36,6 +38,8 @@
     {
       "id": "rp:linus-i",
       "name": "Linus",
+      "name_la": "Linus",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Linus",
@@ -58,6 +62,10 @@
     {
       "id": "rp:anacletus-i",
       "name": "Anacletus",
+      "name_la": "Anacletus",
+      "aliases_la": [
+        "Cletus"
+      ],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Anacletus or Cletus",
@@ -80,8 +88,10 @@
       "cdcf_person": "cdcf:person/pope-anacletus-i"
     },
     {
-      "id": "rp:clement-i",
+      "id": "rp:clemens-i",
       "name": "Clement",
+      "name_la": "Clemens",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Clement",
@@ -104,6 +114,8 @@
     {
       "id": "rp:evaristus-i",
       "name": "Evaristus",
+      "name_la": "Evaristus",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Evaristus",
@@ -129,6 +141,8 @@
     {
       "id": "rp:alexander-i",
       "name": "Alexander",
+      "name_la": "Alexander",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Alexander I",
@@ -155,8 +169,12 @@
       "cdcf_person": "cdcf:person/pope-alexander-i"
     },
     {
-      "id": "rp:sixtus-i",
+      "id": "rp:xystus-i",
       "name": "Sixtus",
+      "name_la": "Xystus",
+      "aliases_la": [
+        "Sixtus"
+      ],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Sixtus I",
@@ -185,6 +203,8 @@
     {
       "id": "rp:telesphorus-i",
       "name": "Telesphorus",
+      "name_la": "Telesphorus",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Telesphorus",
@@ -213,6 +233,8 @@
     {
       "id": "rp:hyginus-i",
       "name": "Hyginus",
+      "name_la": "Hyginus",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Hyginus",
@@ -238,6 +260,8 @@
     {
       "id": "rp:pius-i",
       "name": "Pius",
+      "name_la": "Pius",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Pius I",
@@ -266,6 +290,8 @@
     {
       "id": "rp:anicetus-i",
       "name": "Anicetus",
+      "name_la": "Anicetus",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Anicetus",
@@ -292,8 +318,12 @@
       "cdcf_person": "cdcf:person/pope-anicetus-i"
     },
     {
-      "id": "rp:soterus-i",
+      "id": "rp:soter-i",
       "name": "Soterus",
+      "name_la": "Soter",
+      "aliases_la": [
+        "Soterus"
+      ],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Soterus",
@@ -322,6 +352,8 @@
     {
       "id": "rp:eleutherius-i",
       "name": "Eleutherius",
+      "name_la": "Eleutherius",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Eleutherius",
@@ -350,6 +382,8 @@
     {
       "id": "rp:victor-i",
       "name": "Victor",
+      "name_la": "Victor",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Victor I",
@@ -378,6 +412,8 @@
     {
       "id": "rp:zephyrinus-i",
       "name": "Zephyrinus",
+      "name_la": "Zephyrinus",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Zephyrinus",
@@ -401,8 +437,13 @@
       "cdcf_person": "cdcf:person/pope-zephyrinus-i"
     },
     {
-      "id": "rp:callixtus-i",
+      "id": "rp:callistus-i",
       "name": "Callixtus",
+      "name_la": "Callistus",
+      "aliases_la": [
+        "Callixtus",
+        "Calixtus"
+      ],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Callistus I",
@@ -423,11 +464,13 @@
         }
       ],
       "cdcf_person": "cdcf:person/pope-callixtus-i",
-      "note": "birthplace and birth_country are an enrichment: the source table leaves the cell blank. Rome is a conjecture — marked '?' as presumption, not attestation — since his recorded life unfolds there, where he had been a slave (of Carpophorus) before his ordination. The ID's 'Callixtus' spelling is a normalization for consistency with Callixtus II and III: the table prints 'Callistus I' (kept verbatim as label_en) but 'Callixtus' for his successors; the spellings are interchangeable, and 'Callistus' is kept as an alias."
+      "note": "birthplace and birth_country are an enrichment: the source table leaves the cell blank. Rome is a conjecture — marked '?' as presumption, not attestation — since his recorded life unfolds there, where he had been a slave (of Carpophorus) before his ordination. The table prints 'Callistus I' (kept verbatim as label_en) but 'Callixtus' for his successors; the spellings are interchangeable. The ID uses the Latin 'Callistus' of the Martyrologium Romanum for all three, with 'Callixtus' and 'Calixtus' kept as Latin aliases."
     },
     {
-      "id": "rp:urban-i",
+      "id": "rp:urbanus-i",
       "name": "Urban",
+      "name_la": "Urbanus",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Urban I",
@@ -450,6 +493,8 @@
     {
       "id": "rp:pontianus-i",
       "name": "Pontianus",
+      "name_la": "Pontianus",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Pontianus",
@@ -470,8 +515,12 @@
       "cdcf_person": "cdcf:person/pope-pontianus-i"
     },
     {
-      "id": "rp:anterus-i",
+      "id": "rp:antherus-i",
       "name": "Anterus",
+      "name_la": "Antherus",
+      "aliases_la": [
+        "Anterus"
+      ],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Anterus",
@@ -492,8 +541,10 @@
       "cdcf_person": "cdcf:person/pope-anterus-i"
     },
     {
-      "id": "rp:fabian-i",
+      "id": "rp:fabianus-i",
       "name": "Fabian",
+      "name_la": "Fabianus",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Fabian",
@@ -516,6 +567,8 @@
     {
       "id": "rp:cornelius-i",
       "name": "Cornelius",
+      "name_la": "Cornelius",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Cornelius",
@@ -537,6 +590,8 @@
     {
       "id": "rp:lucius-i",
       "name": "Lucius",
+      "name_la": "Lucius",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Lucius I",
@@ -556,8 +611,10 @@
       "cdcf_person": "cdcf:person/pope-lucius-i"
     },
     {
-      "id": "rp:stephen-i",
+      "id": "rp:stephanus-i",
       "name": "Stephen",
+      "name_la": "Stephanus",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Stephen I",
@@ -578,8 +635,12 @@
       "cdcf_person": "cdcf:person/pope-stephen-i"
     },
     {
-      "id": "rp:sixtus-ii",
+      "id": "rp:xystus-ii",
       "name": "Sixtus",
+      "name_la": "Xystus",
+      "aliases_la": [
+        "Sixtus"
+      ],
       "ordinal": 2,
       "roman": "ii",
       "label_en": "Sixtus II",
@@ -602,6 +663,8 @@
     {
       "id": "rp:dionysius-i",
       "name": "Dionysius",
+      "name_la": "Dionysius",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Dionysius",
@@ -625,6 +688,8 @@
     {
       "id": "rp:felix-i",
       "name": "Felix",
+      "name_la": "Felix",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Felix I",
@@ -645,8 +710,12 @@
       "cdcf_person": "cdcf:person/pope-felix-i"
     },
     {
-      "id": "rp:eutichianus-i",
+      "id": "rp:eutychianus-i",
       "name": "Eutichianus",
+      "name_la": "Eutychianus",
+      "aliases_la": [
+        "Eutichianus"
+      ],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Eutichianus",
@@ -669,6 +738,10 @@
     {
       "id": "rp:caius-i",
       "name": "Caius",
+      "name_la": "Caius",
+      "aliases_la": [
+        "Gaius"
+      ],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Caius",
@@ -691,6 +764,8 @@
     {
       "id": "rp:marcellinus-i",
       "name": "Marcellinus",
+      "name_la": "Marcellinus",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Marcellinus",
@@ -713,6 +788,8 @@
     {
       "id": "rp:marcellus-i",
       "name": "Marcellus",
+      "name_la": "Marcellus",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Marcellus I",
@@ -735,6 +812,8 @@
     {
       "id": "rp:eusebius-i",
       "name": "Eusebius",
+      "name_la": "Eusebius",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Eusebius",
@@ -757,6 +836,10 @@
     {
       "id": "rp:miltiades-i",
       "name": "Miltiades",
+      "name_la": "Miltiades",
+      "aliases_la": [
+        "Melchiades"
+      ],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Miltiades or Melchiades",
@@ -779,8 +862,12 @@
       "cdcf_person": "cdcf:person/pope-miltiades-i"
     },
     {
-      "id": "rp:sylvester-i",
+      "id": "rp:silvester-i",
       "name": "Sylvester",
+      "name_la": "Silvester",
+      "aliases_la": [
+        "Sylvester"
+      ],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Sylvester I",
@@ -801,8 +888,10 @@
       "cdcf_person": "cdcf:person/pope-sylvester-i"
     },
     {
-      "id": "rp:mark-i",
+      "id": "rp:marcus-i",
       "name": "Mark",
+      "name_la": "Marcus",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Mark",
@@ -823,8 +912,10 @@
       "cdcf_person": "cdcf:person/pope-mark-i"
     },
     {
-      "id": "rp:julius-i",
+      "id": "rp:iulius-i",
       "name": "Julius",
+      "name_la": "Iulius",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Julius I",
@@ -847,6 +938,8 @@
     {
       "id": "rp:liberius-i",
       "name": "Liberius",
+      "name_la": "Liberius",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Liberius",
@@ -869,6 +962,8 @@
     {
       "id": "rp:damasus-i",
       "name": "Damasus",
+      "name_la": "Damasus",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Damasus I",
@@ -891,6 +986,8 @@
     {
       "id": "rp:siricius-i",
       "name": "Siricius",
+      "name_la": "Siricius",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Siricius",
@@ -912,6 +1009,8 @@
     {
       "id": "rp:anastasius-i",
       "name": "Anastasius",
+      "name_la": "Anastasius",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Anastasius I",
@@ -932,8 +1031,10 @@
       "cdcf_person": "cdcf:person/pope-anastasius-i"
     },
     {
-      "id": "rp:innocent-i",
+      "id": "rp:innocentius-i",
       "name": "Innocent",
+      "name_la": "Innocentius",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Innocent I",
@@ -956,6 +1057,8 @@
     {
       "id": "rp:zosimus-i",
       "name": "Zosimus",
+      "name_la": "Zosimus",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Zosimus",
@@ -976,8 +1079,12 @@
       "cdcf_person": "cdcf:person/pope-zosimus-i"
     },
     {
-      "id": "rp:boniface-i",
+      "id": "rp:bonifatius-i",
       "name": "Boniface",
+      "name_la": "Bonifatius",
+      "aliases_la": [
+        "Bonifacius"
+      ],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Boniface I",
@@ -999,8 +1106,12 @@
       "cdcf_person": "cdcf:person/pope-boniface-i"
     },
     {
-      "id": "rp:celestine-i",
+      "id": "rp:caelestinus-i",
       "name": "Celestine",
+      "name_la": "Caelestinus",
+      "aliases_la": [
+        "Coelestinus"
+      ],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Celestine I",
@@ -1021,8 +1132,12 @@
       "cdcf_person": "cdcf:person/pope-celestine-i"
     },
     {
-      "id": "rp:sixtus-iii",
+      "id": "rp:xystus-iii",
       "name": "Sixtus",
+      "name_la": "Xystus",
+      "aliases_la": [
+        "Sixtus"
+      ],
       "ordinal": 3,
       "roman": "iii",
       "label_en": "Sixtus III",
@@ -1045,6 +1160,8 @@
     {
       "id": "rp:leo-i",
       "name": "Leo",
+      "name_la": "Leo",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Leo I",
@@ -1067,6 +1184,10 @@
     {
       "id": "rp:hilarius-i",
       "name": "Hilarius",
+      "name_la": "Hilarius",
+      "aliases_la": [
+        "Hilarus"
+      ],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Hilarius",
@@ -1089,6 +1210,8 @@
     {
       "id": "rp:simplicius-i",
       "name": "Simplicius",
+      "name_la": "Simplicius",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Simplicius",
@@ -1111,6 +1234,8 @@
     {
       "id": "rp:felix-iii",
       "name": "Felix",
+      "name_la": "Felix",
+      "aliases_la": [],
       "ordinal": 3,
       "roman": "iii",
       "label_en": "Felix III",
@@ -1132,6 +1257,8 @@
     {
       "id": "rp:gelasius-i",
       "name": "Gelasius",
+      "name_la": "Gelasius",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Gelasius I",
@@ -1154,6 +1281,8 @@
     {
       "id": "rp:anastasius-ii",
       "name": "Anastasius",
+      "name_la": "Anastasius",
+      "aliases_la": [],
       "ordinal": 2,
       "roman": "ii",
       "label_en": "Anastasius II",
@@ -1176,6 +1305,8 @@
     {
       "id": "rp:symmachus-i",
       "name": "Symmachus",
+      "name_la": "Symmachus",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Symmachus",
@@ -1198,6 +1329,8 @@
     {
       "id": "rp:hormisdas-i",
       "name": "Hormisdas",
+      "name_la": "Hormisdas",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Hormisdas",
@@ -1219,8 +1352,10 @@
       "note": "birthplace and birth_country are an enrichment: the source table leaves the cell blank, but the Liber Pontificalis attests 'Hormisda, natione Campanus, ex patre Iusto, de civitate Frusinone' — Frusino (modern Frosinone) then lay in the late-antique province of Campania. No '?': attested, not conjectured. The table itself gives Frosinone as the birthplace of his son Silverius (n. 58)."
     },
     {
-      "id": "rp:john-i",
+      "id": "rp:ioannes-i",
       "name": "John",
+      "name_la": "Ioannes",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "John I",
@@ -1243,6 +1378,8 @@
     {
       "id": "rp:felix-iv",
       "name": "Felix",
+      "name_la": "Felix",
+      "aliases_la": [],
       "ordinal": 4,
       "roman": "iv",
       "label_en": "Felix IV",
@@ -1262,8 +1399,12 @@
       "cdcf_person": "cdcf:person/pope-felix-iv"
     },
     {
-      "id": "rp:boniface-ii",
+      "id": "rp:bonifatius-ii",
       "name": "Boniface",
+      "name_la": "Bonifatius",
+      "aliases_la": [
+        "Bonifacius"
+      ],
       "ordinal": 2,
       "roman": "ii",
       "label_en": "Boniface II",
@@ -1283,8 +1424,10 @@
       "cdcf_person": "cdcf:person/pope-boniface-ii"
     },
     {
-      "id": "rp:john-ii",
+      "id": "rp:ioannes-ii",
       "name": "John",
+      "name_la": "Ioannes",
+      "aliases_la": [],
       "ordinal": 2,
       "roman": "ii",
       "label_en": "John II",
@@ -1306,8 +1449,12 @@
       "cdcf_person": "cdcf:person/pope-john-ii"
     },
     {
-      "id": "rp:agapetus-i",
+      "id": "rp:agapitus-i",
       "name": "Agapetus",
+      "name_la": "Agapitus",
+      "aliases_la": [
+        "Agapetus"
+      ],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Agapetus I",
@@ -1330,6 +1477,8 @@
     {
       "id": "rp:silverius-i",
       "name": "Silverius",
+      "name_la": "Silverius",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Silverius",
@@ -1352,6 +1501,8 @@
     {
       "id": "rp:vigilius-i",
       "name": "Vigilius",
+      "name_la": "Vigilius",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Vigilius",
@@ -1374,6 +1525,8 @@
     {
       "id": "rp:pelagius-i",
       "name": "Pelagius",
+      "name_la": "Pelagius",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Pelagius I",
@@ -1394,8 +1547,10 @@
       "cdcf_person": "cdcf:person/pope-pelagius-i"
     },
     {
-      "id": "rp:john-iii",
+      "id": "rp:ioannes-iii",
       "name": "John",
+      "name_la": "Ioannes",
+      "aliases_la": [],
       "ordinal": 3,
       "roman": "iii",
       "label_en": "John III",
@@ -1416,8 +1571,10 @@
       "cdcf_person": "cdcf:person/pope-john-iii"
     },
     {
-      "id": "rp:benedict-i",
+      "id": "rp:benedictus-i",
       "name": "Benedict",
+      "name_la": "Benedictus",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Benedict I",
@@ -1440,6 +1597,8 @@
     {
       "id": "rp:pelagius-ii",
       "name": "Pelagius",
+      "name_la": "Pelagius",
+      "aliases_la": [],
       "ordinal": 2,
       "roman": "ii",
       "label_en": "Pelagius II",
@@ -1460,8 +1619,10 @@
       "cdcf_person": "cdcf:person/pope-pelagius-ii"
     },
     {
-      "id": "rp:gregory-i",
+      "id": "rp:gregorius-i",
       "name": "Gregory",
+      "name_la": "Gregorius",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Gregory I",
@@ -1482,8 +1643,10 @@
       "cdcf_person": "cdcf:person/pope-gregory-i"
     },
     {
-      "id": "rp:sabinian-i",
+      "id": "rp:sabinianus-i",
       "name": "Sabinian",
+      "name_la": "Sabinianus",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Sabinian",
@@ -1503,8 +1666,12 @@
       "cdcf_person": "cdcf:person/pope-sabinian-i"
     },
     {
-      "id": "rp:boniface-iii",
+      "id": "rp:bonifatius-iii",
       "name": "Boniface",
+      "name_la": "Bonifatius",
+      "aliases_la": [
+        "Bonifacius"
+      ],
       "ordinal": 3,
       "roman": "iii",
       "label_en": "Boniface III",
@@ -1525,8 +1692,12 @@
       "cdcf_person": "cdcf:person/pope-boniface-iii"
     },
     {
-      "id": "rp:boniface-iv",
+      "id": "rp:bonifatius-iv",
       "name": "Boniface",
+      "name_la": "Bonifatius",
+      "aliases_la": [
+        "Bonifacius"
+      ],
       "ordinal": 4,
       "roman": "iv",
       "label_en": "Boniface IV",
@@ -1549,6 +1720,10 @@
     {
       "id": "rp:adeodatus-i",
       "name": "Adeodatus",
+      "name_la": "Adeodatus",
+      "aliases_la": [
+        "Deusdedit"
+      ],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Deusdedit or Adeodatus I",
@@ -1571,8 +1746,12 @@
       "cdcf_person": "cdcf:person/pope-adeodatus-i"
     },
     {
-      "id": "rp:boniface-v",
+      "id": "rp:bonifatius-v",
       "name": "Boniface",
+      "name_la": "Bonifatius",
+      "aliases_la": [
+        "Bonifacius"
+      ],
       "ordinal": 5,
       "roman": "v",
       "label_en": "Boniface V",
@@ -1595,6 +1774,8 @@
     {
       "id": "rp:honorius-i",
       "name": "Honorius",
+      "name_la": "Honorius",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Honorius I",
@@ -1617,6 +1798,8 @@
     {
       "id": "rp:severinus-i",
       "name": "Severinus",
+      "name_la": "Severinus",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Severinus",
@@ -1636,8 +1819,10 @@
       "cdcf_person": "cdcf:person/pope-severinus-i"
     },
     {
-      "id": "rp:john-iv",
+      "id": "rp:ioannes-iv",
       "name": "John",
+      "name_la": "Ioannes",
+      "aliases_la": [],
       "ordinal": 4,
       "roman": "iv",
       "label_en": "John IV",
@@ -1657,8 +1842,10 @@
       "cdcf_person": "cdcf:person/pope-john-iv"
     },
     {
-      "id": "rp:theodore-i",
+      "id": "rp:theodorus-i",
       "name": "Theodore",
+      "name_la": "Theodorus",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Theodore I",
@@ -1681,8 +1868,10 @@
       "note": "birth_country is null: ISO 3166-1 assigns no code covering Jerusalem's internationally special status."
     },
     {
-      "id": "rp:martin-i",
+      "id": "rp:martinus-i",
       "name": "Martin",
+      "name_la": "Martinus",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Martin I",
@@ -1703,8 +1892,10 @@
       "cdcf_person": "cdcf:person/pope-martin-i"
     },
     {
-      "id": "rp:eugene-i",
+      "id": "rp:eugenius-i",
       "name": "Eugene",
+      "name_la": "Eugenius",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Eugene I",
@@ -1725,8 +1916,10 @@
       "cdcf_person": "cdcf:person/pope-eugene-i"
     },
     {
-      "id": "rp:vitalian-i",
+      "id": "rp:vitalianus-i",
       "name": "Vitalian",
+      "name_la": "Vitalianus",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Vitalian",
@@ -1749,6 +1942,10 @@
     {
       "id": "rp:adeodatus-ii",
       "name": "Adeodatus",
+      "name_la": "Adeodatus",
+      "aliases_la": [
+        "Deusdedit"
+      ],
       "ordinal": 2,
       "roman": "ii",
       "label_en": "Adeodatus II",
@@ -1771,6 +1968,10 @@
     {
       "id": "rp:donus-i",
       "name": "Donus",
+      "name_la": "Donus",
+      "aliases_la": [
+        "Domnus"
+      ],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Donus",
@@ -1793,6 +1994,8 @@
     {
       "id": "rp:agatho-i",
       "name": "Agatho",
+      "name_la": "Agatho",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Agatho",
@@ -1815,6 +2018,8 @@
     {
       "id": "rp:leo-ii",
       "name": "Leo",
+      "name_la": "Leo",
+      "aliases_la": [],
       "ordinal": 2,
       "roman": "ii",
       "label_en": "Leo II",
@@ -1834,8 +2039,10 @@
       "cdcf_person": "cdcf:person/pope-leo-ii"
     },
     {
-      "id": "rp:benedict-ii",
+      "id": "rp:benedictus-ii",
       "name": "Benedict",
+      "name_la": "Benedictus",
+      "aliases_la": [],
       "ordinal": 2,
       "roman": "ii",
       "label_en": "Benedict II",
@@ -1856,8 +2063,10 @@
       "cdcf_person": "cdcf:person/pope-benedict-ii"
     },
     {
-      "id": "rp:john-v",
+      "id": "rp:ioannes-v",
       "name": "John",
+      "name_la": "Ioannes",
+      "aliases_la": [],
       "ordinal": 5,
       "roman": "v",
       "label_en": "John V",
@@ -1880,6 +2089,8 @@
     {
       "id": "rp:conon-i",
       "name": "Conon",
+      "name_la": "Conon",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Conon",
@@ -1902,6 +2113,8 @@
     {
       "id": "rp:sergius-i",
       "name": "Sergius",
+      "name_la": "Sergius",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Sergius I",
@@ -1922,8 +2135,10 @@
       "cdcf_person": "cdcf:person/pope-sergius-i"
     },
     {
-      "id": "rp:john-vi",
+      "id": "rp:ioannes-vi",
       "name": "John",
+      "name_la": "Ioannes",
+      "aliases_la": [],
       "ordinal": 6,
       "roman": "vi",
       "label_en": "John VI",
@@ -1944,8 +2159,10 @@
       "cdcf_person": "cdcf:person/pope-john-vi"
     },
     {
-      "id": "rp:john-vii",
+      "id": "rp:ioannes-vii",
       "name": "John",
+      "name_la": "Ioannes",
+      "aliases_la": [],
       "ordinal": 7,
       "roman": "vii",
       "label_en": "John VII",
@@ -1968,6 +2185,8 @@
     {
       "id": "rp:sisinnius-i",
       "name": "Sisinnius",
+      "name_la": "Sisinnius",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Sisinnius",
@@ -1988,8 +2207,10 @@
       "cdcf_person": "cdcf:person/pope-sisinnius-i"
     },
     {
-      "id": "rp:constantine-i",
+      "id": "rp:constantinus-i",
       "name": "Constantine",
+      "name_la": "Constantinus",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Constantine",
@@ -2010,8 +2231,10 @@
       "cdcf_person": "cdcf:person/pope-constantine-i"
     },
     {
-      "id": "rp:gregory-ii",
+      "id": "rp:gregorius-ii",
       "name": "Gregory",
+      "name_la": "Gregorius",
+      "aliases_la": [],
       "ordinal": 2,
       "roman": "ii",
       "label_en": "Gregory II",
@@ -2032,8 +2255,10 @@
       "cdcf_person": "cdcf:person/pope-gregory-ii"
     },
     {
-      "id": "rp:gregory-iii",
+      "id": "rp:gregorius-iii",
       "name": "Gregory",
+      "name_la": "Gregorius",
+      "aliases_la": [],
       "ordinal": 3,
       "roman": "iii",
       "label_en": "Gregory III",
@@ -2054,8 +2279,10 @@
       "cdcf_person": "cdcf:person/pope-gregory-iii"
     },
     {
-      "id": "rp:zachary-i",
+      "id": "rp:zacharias-i",
       "name": "Zachary",
+      "name_la": "Zacharias",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Zachary",
@@ -2076,8 +2303,10 @@
       "cdcf_person": "cdcf:person/pope-zachary-i"
     },
     {
-      "id": "rp:stephen-ii",
+      "id": "rp:stephanus-ii",
       "name": "Stephen",
+      "name_la": "Stephanus",
+      "aliases_la": [],
       "ordinal": 2,
       "roman": "ii",
       "label_en": "Stephen II",
@@ -2098,8 +2327,10 @@
       "cdcf_person": "cdcf:person/pope-stephen-ii"
     },
     {
-      "id": "rp:paul-i",
+      "id": "rp:paulus-i",
       "name": "Paul",
+      "name_la": "Paulus",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Paul I",
@@ -2119,8 +2350,10 @@
       "cdcf_person": "cdcf:person/pope-paul-i"
     },
     {
-      "id": "rp:stephen-iii",
+      "id": "rp:stephanus-iii",
       "name": "Stephen",
+      "name_la": "Stephanus",
+      "aliases_la": [],
       "ordinal": 3,
       "roman": "iii",
       "label_en": "Stephen III",
@@ -2142,8 +2375,12 @@
       "cdcf_person": "cdcf:person/pope-stephen-iii"
     },
     {
-      "id": "rp:adrian-i",
+      "id": "rp:hadrianus-i",
       "name": "Adrian",
+      "name_la": "Hadrianus",
+      "aliases_la": [
+        "Adrianus"
+      ],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Adrian I",
@@ -2167,6 +2404,8 @@
     {
       "id": "rp:leo-iii",
       "name": "Leo",
+      "name_la": "Leo",
+      "aliases_la": [],
       "ordinal": 3,
       "roman": "iii",
       "label_en": "Leo III",
@@ -2188,8 +2427,10 @@
       "cdcf_person": "cdcf:person/pope-leo-iii"
     },
     {
-      "id": "rp:stephen-iv",
+      "id": "rp:stephanus-iv",
       "name": "Stephen",
+      "name_la": "Stephanus",
+      "aliases_la": [],
       "ordinal": 4,
       "roman": "iv",
       "label_en": "Stephen IV",
@@ -2210,8 +2451,10 @@
       "cdcf_person": "cdcf:person/pope-stephen-iv"
     },
     {
-      "id": "rp:paschal-i",
+      "id": "rp:paschalis-i",
       "name": "Paschal",
+      "name_la": "Paschalis",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Paschal I",
@@ -2231,8 +2474,10 @@
       "cdcf_person": "cdcf:person/pope-paschal-i"
     },
     {
-      "id": "rp:eugene-ii",
+      "id": "rp:eugenius-ii",
       "name": "Eugene",
+      "name_la": "Eugenius",
+      "aliases_la": [],
       "ordinal": 2,
       "roman": "ii",
       "label_en": "Eugene II",
@@ -2252,8 +2497,10 @@
       "cdcf_person": "cdcf:person/pope-eugene-ii"
     },
     {
-      "id": "rp:valentine-i",
+      "id": "rp:valentinus-i",
       "name": "Valentine",
+      "name_la": "Valentinus",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Valentine",
@@ -2274,8 +2521,10 @@
       "cdcf_person": "cdcf:person/pope-valentine-i"
     },
     {
-      "id": "rp:gregory-iv",
+      "id": "rp:gregorius-iv",
       "name": "Gregory",
+      "name_la": "Gregorius",
+      "aliases_la": [],
       "ordinal": 4,
       "roman": "iv",
       "label_en": "Gregory IV",
@@ -2297,6 +2546,8 @@
     {
       "id": "rp:sergius-ii",
       "name": "Sergius",
+      "name_la": "Sergius",
+      "aliases_la": [],
       "ordinal": 2,
       "roman": "ii",
       "label_en": "Sergius II",
@@ -2319,6 +2570,8 @@
     {
       "id": "rp:leo-iv",
       "name": "Leo",
+      "name_la": "Leo",
+      "aliases_la": [],
       "ordinal": 4,
       "roman": "iv",
       "label_en": "Leo IV",
@@ -2338,8 +2591,10 @@
       "cdcf_person": "cdcf:person/pope-leo-iv"
     },
     {
-      "id": "rp:benedict-iii",
+      "id": "rp:benedictus-iii",
       "name": "Benedict",
+      "name_la": "Benedictus",
+      "aliases_la": [],
       "ordinal": 3,
       "roman": "iii",
       "label_en": "Benedict III",
@@ -2359,8 +2614,10 @@
       "cdcf_person": "cdcf:person/pope-benedict-iii"
     },
     {
-      "id": "rp:nicholas-i",
+      "id": "rp:nicolaus-i",
       "name": "Nicholas",
+      "name_la": "Nicolaus",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Nicholas I",
@@ -2381,8 +2638,12 @@
       "cdcf_person": "cdcf:person/pope-nicholas-i"
     },
     {
-      "id": "rp:adrian-ii",
+      "id": "rp:hadrianus-ii",
       "name": "Adrian",
+      "name_la": "Hadrianus",
+      "aliases_la": [
+        "Adrianus"
+      ],
       "ordinal": 2,
       "roman": "ii",
       "label_en": "Adrian II",
@@ -2402,8 +2663,10 @@
       "cdcf_person": "cdcf:person/pope-adrian-ii"
     },
     {
-      "id": "rp:john-viii",
+      "id": "rp:ioannes-viii",
       "name": "John",
+      "name_la": "Ioannes",
+      "aliases_la": [],
       "ordinal": 8,
       "roman": "viii",
       "label_en": "John VIII",
@@ -2426,6 +2689,8 @@
     {
       "id": "rp:marinus-i",
       "name": "Marinus",
+      "name_la": "Marinus",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Marinus I",
@@ -2446,8 +2711,12 @@
       "cdcf_person": "cdcf:person/pope-marinus-i"
     },
     {
-      "id": "rp:adrian-iii",
+      "id": "rp:hadrianus-iii",
       "name": "Adrian",
+      "name_la": "Hadrianus",
+      "aliases_la": [
+        "Adrianus"
+      ],
       "ordinal": 3,
       "roman": "iii",
       "label_en": "Adrian III",
@@ -2467,8 +2736,10 @@
       "cdcf_person": "cdcf:person/pope-adrian-iii"
     },
     {
-      "id": "rp:stephen-v",
+      "id": "rp:stephanus-v",
       "name": "Stephen",
+      "name_la": "Stephanus",
+      "aliases_la": [],
       "ordinal": 5,
       "roman": "v",
       "label_en": "Stephen V",
@@ -2491,6 +2762,8 @@
     {
       "id": "rp:formosus-i",
       "name": "Formosus",
+      "name_la": "Formosus",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Formosus",
@@ -2512,8 +2785,12 @@
       "note": "birthplace and birth_country are an enrichment: the table's Birth cell records his episcopal see at election ('Bishop of Portus'), not a birthplace. Rome is a conjecture — marked '?' as presumption, not attestation — 'probably a native of Rome, and must have been born about 816' (Catholic Encyclopedia)."
     },
     {
-      "id": "rp:boniface-vi",
+      "id": "rp:bonifatius-vi",
       "name": "Boniface",
+      "name_la": "Bonifatius",
+      "aliases_la": [
+        "Bonifacius"
+      ],
       "ordinal": 6,
       "roman": "vi",
       "label_en": "Boniface VI",
@@ -2534,8 +2811,10 @@
       "cdcf_person": "cdcf:person/pope-boniface-vi"
     },
     {
-      "id": "rp:stephen-vi",
+      "id": "rp:stephanus-vi",
       "name": "Stephen",
+      "name_la": "Stephanus",
+      "aliases_la": [],
       "ordinal": 6,
       "roman": "vi",
       "label_en": "Stephen VI",
@@ -2556,6 +2835,8 @@
     {
       "id": "rp:romanus-i",
       "name": "Romanus",
+      "name_la": "Romanus",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Romanus",
@@ -2575,8 +2856,10 @@
       "cdcf_person": "cdcf:person/pope-romanus-i"
     },
     {
-      "id": "rp:theodore-ii",
+      "id": "rp:theodorus-ii",
       "name": "Theodore",
+      "name_la": "Theodorus",
+      "aliases_la": [],
       "ordinal": 2,
       "roman": "ii",
       "label_en": "Theodore II",
@@ -2596,8 +2879,10 @@
       "cdcf_person": "cdcf:person/pope-theodore-ii"
     },
     {
-      "id": "rp:john-ix",
+      "id": "rp:ioannes-ix",
       "name": "John",
+      "name_la": "Ioannes",
+      "aliases_la": [],
       "ordinal": 9,
       "roman": "ix",
       "label_en": "John IX",
@@ -2616,8 +2901,10 @@
       "cdcf_person": "cdcf:person/pope-john-ix"
     },
     {
-      "id": "rp:benedict-iv",
+      "id": "rp:benedictus-iv",
       "name": "Benedict",
+      "name_la": "Benedictus",
+      "aliases_la": [],
       "ordinal": 4,
       "roman": "iv",
       "label_en": "Benedict IV",
@@ -2639,6 +2926,8 @@
     {
       "id": "rp:leo-v",
       "name": "Leo",
+      "name_la": "Leo",
+      "aliases_la": [],
       "ordinal": 5,
       "roman": "v",
       "label_en": "Leo V",
@@ -2661,6 +2950,8 @@
     {
       "id": "rp:sergius-iii",
       "name": "Sergius",
+      "name_la": "Sergius",
+      "aliases_la": [],
       "ordinal": 3,
       "roman": "iii",
       "label_en": "Sergius III",
@@ -2683,6 +2974,8 @@
     {
       "id": "rp:anastasius-iii",
       "name": "Anastasius",
+      "name_la": "Anastasius",
+      "aliases_la": [],
       "ordinal": 3,
       "roman": "iii",
       "label_en": "Anastasius III",
@@ -2703,6 +2996,8 @@
     {
       "id": "rp:lando-i",
       "name": "Lando",
+      "name_la": "Lando",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Lando",
@@ -2722,8 +3017,10 @@
       "cdcf_person": "cdcf:person/pope-lando-i"
     },
     {
-      "id": "rp:john-x",
+      "id": "rp:ioannes-x",
       "name": "John",
+      "name_la": "Ioannes",
+      "aliases_la": [],
       "ordinal": 10,
       "roman": "x",
       "label_en": "John X",
@@ -2744,6 +3041,8 @@
     {
       "id": "rp:leo-vi",
       "name": "Leo",
+      "name_la": "Leo",
+      "aliases_la": [],
       "ordinal": 6,
       "roman": "vi",
       "label_en": "Leo VI",
@@ -2762,8 +3061,10 @@
       "cdcf_person": "cdcf:person/pope-leo-vi"
     },
     {
-      "id": "rp:stephen-vii",
+      "id": "rp:stephanus-vii",
       "name": "Stephen",
+      "name_la": "Stephanus",
+      "aliases_la": [],
       "ordinal": 7,
       "roman": "vii",
       "label_en": "Stephen VII",
@@ -2784,8 +3085,10 @@
       "cdcf_person": "cdcf:person/pope-stephen-vii"
     },
     {
-      "id": "rp:john-xi",
+      "id": "rp:ioannes-xi",
       "name": "John",
+      "name_la": "Ioannes",
+      "aliases_la": [],
       "ordinal": 11,
       "roman": "xi",
       "label_en": "John XI",
@@ -2808,6 +3111,8 @@
     {
       "id": "rp:leo-vii",
       "name": "Leo",
+      "name_la": "Leo",
+      "aliases_la": [],
       "ordinal": 7,
       "roman": "vii",
       "label_en": "Leo VII",
@@ -2828,8 +3133,10 @@
       "cdcf_person": "cdcf:person/pope-leo-vii"
     },
     {
-      "id": "rp:stephen-viii",
+      "id": "rp:stephanus-viii",
       "name": "Stephen",
+      "name_la": "Stephanus",
+      "aliases_la": [],
       "ordinal": 8,
       "roman": "viii",
       "label_en": "Stephen VIII",
@@ -2852,6 +3159,8 @@
     {
       "id": "rp:marinus-ii",
       "name": "Marinus",
+      "name_la": "Marinus",
+      "aliases_la": [],
       "ordinal": 2,
       "roman": "ii",
       "label_en": "Marinus II",
@@ -2871,8 +3180,12 @@
       "cdcf_person": "cdcf:person/pope-marinus-ii"
     },
     {
-      "id": "rp:agapetus-ii",
+      "id": "rp:agapitus-ii",
       "name": "Agapetus",
+      "name_la": "Agapitus",
+      "aliases_la": [
+        "Agapetus"
+      ],
       "ordinal": 2,
       "roman": "ii",
       "label_en": "Agapetus II",
@@ -2893,8 +3206,10 @@
       "cdcf_person": "cdcf:person/pope-agapetus-ii"
     },
     {
-      "id": "rp:john-xii",
+      "id": "rp:ioannes-xii",
       "name": "John",
+      "name_la": "Ioannes",
+      "aliases_la": [],
       "ordinal": 12,
       "roman": "xii",
       "label_en": "John XII",
@@ -2917,6 +3232,8 @@
     {
       "id": "rp:leo-viii",
       "name": "Leo",
+      "name_la": "Leo",
+      "aliases_la": [],
       "ordinal": 8,
       "roman": "viii",
       "label_en": "Leo VIII",
@@ -2938,8 +3255,10 @@
       "cdcf_person": "cdcf:person/pope-leo-viii"
     },
     {
-      "id": "rp:benedict-v",
+      "id": "rp:benedictus-v",
       "name": "Benedict",
+      "name_la": "Benedictus",
+      "aliases_la": [],
       "ordinal": 5,
       "roman": "v",
       "label_en": "Benedict V",
@@ -2959,8 +3278,10 @@
       "cdcf_person": "cdcf:person/pope-benedict-v"
     },
     {
-      "id": "rp:john-xiii",
+      "id": "rp:ioannes-xiii",
       "name": "John",
+      "name_la": "Ioannes",
+      "aliases_la": [],
       "ordinal": 13,
       "roman": "xiii",
       "label_en": "John XIII",
@@ -2981,8 +3302,10 @@
       "cdcf_person": "cdcf:person/pope-john-xiii"
     },
     {
-      "id": "rp:benedict-vi",
+      "id": "rp:benedictus-vi",
       "name": "Benedict",
+      "name_la": "Benedictus",
+      "aliases_la": [],
       "ordinal": 6,
       "roman": "vi",
       "label_en": "Benedict VI",
@@ -3002,8 +3325,10 @@
       "cdcf_person": "cdcf:person/pope-benedict-vi"
     },
     {
-      "id": "rp:benedict-vii",
+      "id": "rp:benedictus-vii",
       "name": "Benedict",
+      "name_la": "Benedictus",
+      "aliases_la": [],
       "ordinal": 7,
       "roman": "vii",
       "label_en": "Benedict VII",
@@ -3024,8 +3349,10 @@
       "cdcf_person": "cdcf:person/pope-benedict-vii"
     },
     {
-      "id": "rp:john-xiv",
+      "id": "rp:ioannes-xiv",
       "name": "John",
+      "name_la": "Ioannes",
+      "aliases_la": [],
       "ordinal": 14,
       "roman": "xiv",
       "label_en": "John XIV",
@@ -3045,8 +3372,10 @@
       "cdcf_person": "cdcf:person/pope-john-xiv"
     },
     {
-      "id": "rp:john-xv",
+      "id": "rp:ioannes-xv",
       "name": "John",
+      "name_la": "Ioannes",
+      "aliases_la": [],
       "ordinal": 15,
       "roman": "xv",
       "label_en": "John XV",
@@ -3067,8 +3396,10 @@
       "cdcf_person": "cdcf:person/pope-john-xv"
     },
     {
-      "id": "rp:gregory-v",
+      "id": "rp:gregorius-v",
       "name": "Gregory",
+      "name_la": "Gregorius",
+      "aliases_la": [],
       "ordinal": 5,
       "roman": "v",
       "label_en": "Gregory V",
@@ -3088,8 +3419,12 @@
       "cdcf_person": "cdcf:person/pope-gregory-v"
     },
     {
-      "id": "rp:sylvester-ii",
+      "id": "rp:silvester-ii",
       "name": "Sylvester",
+      "name_la": "Silvester",
+      "aliases_la": [
+        "Sylvester"
+      ],
       "ordinal": 2,
       "roman": "ii",
       "label_en": "Sylvester II",
@@ -3110,8 +3445,10 @@
       "cdcf_person": "cdcf:person/pope-sylvester-ii"
     },
     {
-      "id": "rp:john-xvii",
+      "id": "rp:ioannes-xvii",
       "name": "John",
+      "name_la": "Ioannes",
+      "aliases_la": [],
       "ordinal": 17,
       "roman": "xvii",
       "label_en": "John XVII",
@@ -3132,8 +3469,10 @@
       "cdcf_person": "cdcf:person/pope-john-xvii"
     },
     {
-      "id": "rp:john-xviii",
+      "id": "rp:ioannes-xviii",
       "name": "John",
+      "name_la": "Ioannes",
+      "aliases_la": [],
       "ordinal": 18,
       "roman": "xviii",
       "label_en": "John XVIII",
@@ -3155,6 +3494,8 @@
     {
       "id": "rp:sergius-iv",
       "name": "Sergius",
+      "name_la": "Sergius",
+      "aliases_la": [],
       "ordinal": 4,
       "roman": "iv",
       "label_en": "Sergius IV",
@@ -3175,8 +3516,10 @@
       "cdcf_person": "cdcf:person/pope-sergius-iv"
     },
     {
-      "id": "rp:benedict-viii",
+      "id": "rp:benedictus-viii",
       "name": "Benedict",
+      "name_la": "Benedictus",
+      "aliases_la": [],
       "ordinal": 8,
       "roman": "viii",
       "label_en": "Benedict VIII",
@@ -3198,8 +3541,10 @@
       "note": "birthplace and birth_country are an enrichment: the source table leaves the cell blank. His 'of Tusculum' is a dynastic designation (the Counts of Tusculum were Roman aristocrats), not a birthplace; Rome is a conjecture — marked '?' — with Tusculum a less securely attested alternative."
     },
     {
-      "id": "rp:john-xix",
+      "id": "rp:ioannes-xix",
       "name": "John",
+      "name_la": "Ioannes",
+      "aliases_la": [],
       "ordinal": 19,
       "roman": "xix",
       "label_en": "John XIX",
@@ -3221,8 +3566,10 @@
       "note": "birthplace and birth_country are an enrichment: the source table leaves the cell blank. The 'dei conti di Tuscolo' of his secular name is a dynastic designation, not a birthplace; Rome is a conjecture — marked '?' — he was brother of Benedict VIII, of the Roman-based Tusculan dynasty."
     },
     {
-      "id": "rp:benedict-ix",
+      "id": "rp:benedictus-ix",
       "name": "Benedict",
+      "name_la": "Benedictus",
+      "aliases_la": [],
       "ordinal": 9,
       "roman": "ix",
       "label_en": "Benedict IX",
@@ -3257,8 +3604,12 @@
       "note": "birthplace and birth_country are an enrichment covering all three of his pontificates: the source table leaves the cells blank. His 'of Tusculum' is a dynastic designation; Rome is a conjecture — marked '?' — a reconstruction from the family's Roman aristocratic position (son of Alberic III, nephew of Benedict VIII and John XIX), not a contemporary record."
     },
     {
-      "id": "rp:sylvester-iii",
+      "id": "rp:silvester-iii",
       "name": "Sylvester",
+      "name_la": "Silvester",
+      "aliases_la": [
+        "Sylvester"
+      ],
       "ordinal": 3,
       "roman": "iii",
       "label_en": "Sylvester III",
@@ -3278,8 +3629,10 @@
       "cdcf_person": "cdcf:person/pope-sylvester-iii"
     },
     {
-      "id": "rp:gregory-vi",
+      "id": "rp:gregorius-vi",
       "name": "Gregory",
+      "name_la": "Gregorius",
+      "aliases_la": [],
       "ordinal": 6,
       "roman": "vi",
       "label_en": "Gregory VI",
@@ -3300,8 +3653,10 @@
       "cdcf_person": "cdcf:person/pope-gregory-vi"
     },
     {
-      "id": "rp:clement-ii",
+      "id": "rp:clemens-ii",
       "name": "Clement",
+      "name_la": "Clemens",
+      "aliases_la": [],
       "ordinal": 2,
       "roman": "ii",
       "label_en": "Clement II",
@@ -3324,6 +3679,8 @@
     {
       "id": "rp:damasus-ii",
       "name": "Damasus",
+      "name_la": "Damasus",
+      "aliases_la": [],
       "ordinal": 2,
       "roman": "ii",
       "label_en": "Damasus II",
@@ -3347,6 +3704,8 @@
     {
       "id": "rp:leo-ix",
       "name": "Leo",
+      "name_la": "Leo",
+      "aliases_la": [],
       "ordinal": 9,
       "roman": "ix",
       "label_en": "Leo IX",
@@ -3370,6 +3729,8 @@
     {
       "id": "rp:victor-ii",
       "name": "Victor",
+      "name_la": "Victor",
+      "aliases_la": [],
       "ordinal": 2,
       "roman": "ii",
       "label_en": "Victor II",
@@ -3390,8 +3751,10 @@
       "cdcf_person": "cdcf:person/pope-victor-ii"
     },
     {
-      "id": "rp:stephen-ix",
+      "id": "rp:stephanus-ix",
       "name": "Stephen",
+      "name_la": "Stephanus",
+      "aliases_la": [],
       "ordinal": 9,
       "roman": "ix",
       "label_en": "Stephen IX",
@@ -3414,8 +3777,10 @@
       "note": "birthplace and birth_country are an enrichment: the source table leaves the cell blank. Lorraine is a regional conjecture — marked '?' — no town is securely documented; born Frederick, son of Gozelo I, Duke of Lower Lorraine, of the Ardennes-Verdun dynasty. birth_country FR: the core of historical Lorraine lies in modern France (Grand Est), though Lotharingia at large spanned several modern countries."
     },
     {
-      "id": "rp:nicholas-ii",
+      "id": "rp:nicolaus-ii",
       "name": "Nicholas",
+      "name_la": "Nicolaus",
+      "aliases_la": [],
       "ordinal": 2,
       "roman": "ii",
       "label_en": "Nicholas II",
@@ -3437,6 +3802,8 @@
     {
       "id": "rp:alexander-ii",
       "name": "Alexander",
+      "name_la": "Alexander",
+      "aliases_la": [],
       "ordinal": 2,
       "roman": "ii",
       "label_en": "Alexander II",
@@ -3458,8 +3825,10 @@
       "cdcf_person": "cdcf:person/pope-alexander-ii"
     },
     {
-      "id": "rp:gregory-vii",
+      "id": "rp:gregorius-vii",
       "name": "Gregory",
+      "name_la": "Gregorius",
+      "aliases_la": [],
       "ordinal": 7,
       "roman": "vii",
       "label_en": "Gregory VII",
@@ -3483,6 +3852,8 @@
     {
       "id": "rp:victor-iii",
       "name": "Victor",
+      "name_la": "Victor",
+      "aliases_la": [],
       "ordinal": 3,
       "roman": "iii",
       "label_en": "Victor III",
@@ -3504,8 +3875,10 @@
       "cdcf_person": "cdcf:person/pope-victor-iii"
     },
     {
-      "id": "rp:urban-ii",
+      "id": "rp:urbanus-ii",
       "name": "Urban",
+      "name_la": "Urbanus",
+      "aliases_la": [],
       "ordinal": 2,
       "roman": "ii",
       "label_en": "Urban II",
@@ -3526,8 +3899,10 @@
       "cdcf_person": "cdcf:person/pope-urban-ii"
     },
     {
-      "id": "rp:paschal-ii",
+      "id": "rp:paschalis-ii",
       "name": "Paschal",
+      "name_la": "Paschalis",
+      "aliases_la": [],
       "ordinal": 2,
       "roman": "ii",
       "label_en": "Paschal II",
@@ -3551,6 +3926,8 @@
     {
       "id": "rp:gelasius-ii",
       "name": "Gelasius",
+      "name_la": "Gelasius",
+      "aliases_la": [],
       "ordinal": 2,
       "roman": "ii",
       "label_en": "Gelasius II",
@@ -3572,8 +3949,13 @@
       "cdcf_person": "cdcf:person/pope-gelasius-ii"
     },
     {
-      "id": "rp:callixtus-ii",
+      "id": "rp:callistus-ii",
       "name": "Callixtus",
+      "name_la": "Callistus",
+      "aliases_la": [
+        "Callixtus",
+        "Calixtus"
+      ],
       "ordinal": 2,
       "roman": "ii",
       "label_en": "Callixtus II",
@@ -3597,6 +3979,8 @@
     {
       "id": "rp:honorius-ii",
       "name": "Honorius",
+      "name_la": "Honorius",
+      "aliases_la": [],
       "ordinal": 2,
       "roman": "ii",
       "label_en": "Honorius II",
@@ -3617,8 +4001,10 @@
       "cdcf_person": "cdcf:person/pope-honorius-ii"
     },
     {
-      "id": "rp:innocent-ii",
+      "id": "rp:innocentius-ii",
       "name": "Innocent",
+      "name_la": "Innocentius",
+      "aliases_la": [],
       "ordinal": 2,
       "roman": "ii",
       "label_en": "Innocent II",
@@ -3640,8 +4026,12 @@
       "cdcf_person": "cdcf:person/pope-innocent-ii"
     },
     {
-      "id": "rp:celestine-ii",
+      "id": "rp:caelestinus-ii",
       "name": "Celestine",
+      "name_la": "Caelestinus",
+      "aliases_la": [
+        "Coelestinus"
+      ],
       "ordinal": 2,
       "roman": "ii",
       "label_en": "Celestine II",
@@ -3665,6 +4055,8 @@
     {
       "id": "rp:lucius-ii",
       "name": "Lucius",
+      "name_la": "Lucius",
+      "aliases_la": [],
       "ordinal": 2,
       "roman": "ii",
       "label_en": "Lucius II",
@@ -3685,8 +4077,10 @@
       "cdcf_person": "cdcf:person/pope-lucius-ii"
     },
     {
-      "id": "rp:eugene-iii",
+      "id": "rp:eugenius-iii",
       "name": "Eugene",
+      "name_la": "Eugenius",
+      "aliases_la": [],
       "ordinal": 3,
       "roman": "iii",
       "label_en": "Eugene III",
@@ -3710,6 +4104,8 @@
     {
       "id": "rp:anastasius-iv",
       "name": "Anastasius",
+      "name_la": "Anastasius",
+      "aliases_la": [],
       "ordinal": 4,
       "roman": "iv",
       "label_en": "Anastasius IV",
@@ -3730,8 +4126,12 @@
       "cdcf_person": "cdcf:person/pope-anastasius-iv"
     },
     {
-      "id": "rp:adrian-iv",
+      "id": "rp:hadrianus-iv",
       "name": "Adrian",
+      "name_la": "Hadrianus",
+      "aliases_la": [
+        "Adrianus"
+      ],
       "ordinal": 4,
       "roman": "iv",
       "label_en": "Adrian IV",
@@ -3755,6 +4155,8 @@
     {
       "id": "rp:alexander-iii",
       "name": "Alexander",
+      "name_la": "Alexander",
+      "aliases_la": [],
       "ordinal": 3,
       "roman": "iii",
       "label_en": "Alexander III",
@@ -3778,6 +4180,8 @@
     {
       "id": "rp:lucius-iii",
       "name": "Lucius",
+      "name_la": "Lucius",
+      "aliases_la": [],
       "ordinal": 3,
       "roman": "iii",
       "label_en": "Lucius III",
@@ -3797,8 +4201,10 @@
       "cdcf_person": "cdcf:person/pope-lucius-iii"
     },
     {
-      "id": "rp:urban-iii",
+      "id": "rp:urbanus-iii",
       "name": "Urban",
+      "name_la": "Urbanus",
+      "aliases_la": [],
       "ordinal": 3,
       "roman": "iii",
       "label_en": "Urban III",
@@ -3820,8 +4226,10 @@
       "cdcf_person": "cdcf:person/pope-urban-iii"
     },
     {
-      "id": "rp:gregory-viii",
+      "id": "rp:gregorius-viii",
       "name": "Gregory",
+      "name_la": "Gregorius",
+      "aliases_la": [],
       "ordinal": 8,
       "roman": "viii",
       "label_en": "Gregory VIII",
@@ -3841,8 +4249,10 @@
       "cdcf_person": "cdcf:person/pope-gregory-viii"
     },
     {
-      "id": "rp:clement-iii",
+      "id": "rp:clemens-iii",
       "name": "Clement",
+      "name_la": "Clemens",
+      "aliases_la": [],
       "ordinal": 3,
       "roman": "iii",
       "label_en": "Clement III",
@@ -3864,8 +4274,12 @@
       "cdcf_person": "cdcf:person/pope-clement-iii"
     },
     {
-      "id": "rp:celestine-iii",
+      "id": "rp:caelestinus-iii",
       "name": "Celestine",
+      "name_la": "Caelestinus",
+      "aliases_la": [
+        "Coelestinus"
+      ],
       "ordinal": 3,
       "roman": "iii",
       "label_en": "Celestine III",
@@ -3887,8 +4301,10 @@
       "cdcf_person": "cdcf:person/pope-celestine-iii"
     },
     {
-      "id": "rp:innocent-iii",
+      "id": "rp:innocentius-iii",
       "name": "Innocent",
+      "name_la": "Innocentius",
+      "aliases_la": [],
       "ordinal": 3,
       "roman": "iii",
       "label_en": "Innocent III",
@@ -3912,6 +4328,8 @@
     {
       "id": "rp:honorius-iii",
       "name": "Honorius",
+      "name_la": "Honorius",
+      "aliases_la": [],
       "ordinal": 3,
       "roman": "iii",
       "label_en": "Honorius III",
@@ -3933,8 +4351,10 @@
       "cdcf_person": "cdcf:person/pope-honorius-iii"
     },
     {
-      "id": "rp:gregory-ix",
+      "id": "rp:gregorius-ix",
       "name": "Gregory",
+      "name_la": "Gregorius",
+      "aliases_la": [],
       "ordinal": 9,
       "roman": "ix",
       "label_en": "Gregory IX",
@@ -3956,8 +4376,12 @@
       "cdcf_person": "cdcf:person/pope-gregory-ix"
     },
     {
-      "id": "rp:celestine-iv",
+      "id": "rp:caelestinus-iv",
       "name": "Celestine",
+      "name_la": "Caelestinus",
+      "aliases_la": [
+        "Coelestinus"
+      ],
       "ordinal": 4,
       "roman": "iv",
       "label_en": "Celestine IV",
@@ -3979,8 +4403,10 @@
       "cdcf_person": "cdcf:person/pope-celestine-iv"
     },
     {
-      "id": "rp:innocent-iv",
+      "id": "rp:innocentius-iv",
       "name": "Innocent",
+      "name_la": "Innocentius",
+      "aliases_la": [],
       "ordinal": 4,
       "roman": "iv",
       "label_en": "Innocent IV",
@@ -4004,6 +4430,8 @@
     {
       "id": "rp:alexander-iv",
       "name": "Alexander",
+      "name_la": "Alexander",
+      "aliases_la": [],
       "ordinal": 4,
       "roman": "iv",
       "label_en": "Alexander IV",
@@ -4025,8 +4453,10 @@
       "cdcf_person": "cdcf:person/pope-alexander-iv"
     },
     {
-      "id": "rp:urban-iv",
+      "id": "rp:urbanus-iv",
       "name": "Urban",
+      "name_la": "Urbanus",
+      "aliases_la": [],
       "ordinal": 4,
       "roman": "iv",
       "label_en": "Urban IV",
@@ -4048,8 +4478,10 @@
       "cdcf_person": "cdcf:person/pope-urban-iv"
     },
     {
-      "id": "rp:clement-iv",
+      "id": "rp:clemens-iv",
       "name": "Clement",
+      "name_la": "Clemens",
+      "aliases_la": [],
       "ordinal": 4,
       "roman": "iv",
       "label_en": "Clement IV",
@@ -4071,8 +4503,10 @@
       "cdcf_person": "cdcf:person/pope-clement-iv"
     },
     {
-      "id": "rp:gregory-x",
+      "id": "rp:gregorius-x",
       "name": "Gregory",
+      "name_la": "Gregorius",
+      "aliases_la": [],
       "ordinal": 10,
       "roman": "x",
       "label_en": "Gregory X",
@@ -4094,8 +4528,10 @@
       "cdcf_person": "cdcf:person/pope-gregory-x"
     },
     {
-      "id": "rp:innocent-v",
+      "id": "rp:innocentius-v",
       "name": "Innocent",
+      "name_la": "Innocentius",
+      "aliases_la": [],
       "ordinal": 5,
       "roman": "v",
       "label_en": "Innocent V",
@@ -4117,8 +4553,12 @@
       "cdcf_person": "cdcf:person/pope-innocent-v"
     },
     {
-      "id": "rp:adrian-v",
+      "id": "rp:hadrianus-v",
       "name": "Adrian",
+      "name_la": "Hadrianus",
+      "aliases_la": [
+        "Adrianus"
+      ],
       "ordinal": 5,
       "roman": "v",
       "label_en": "Adrian V",
@@ -4139,8 +4579,10 @@
       "cdcf_person": "cdcf:person/pope-adrian-v"
     },
     {
-      "id": "rp:john-xxi",
+      "id": "rp:ioannes-xxi",
       "name": "John",
+      "name_la": "Ioannes",
+      "aliases_la": [],
       "ordinal": 21,
       "roman": "xxi",
       "label_en": "John XXI",
@@ -4162,8 +4604,10 @@
       "cdcf_person": "cdcf:person/pope-john-xxi"
     },
     {
-      "id": "rp:nicholas-iii",
+      "id": "rp:nicolaus-iii",
       "name": "Nicholas",
+      "name_la": "Nicolaus",
+      "aliases_la": [],
       "ordinal": 3,
       "roman": "iii",
       "label_en": "Nicholas III",
@@ -4185,8 +4629,10 @@
       "cdcf_person": "cdcf:person/pope-nicholas-iii"
     },
     {
-      "id": "rp:martin-iv",
+      "id": "rp:martinus-iv",
       "name": "Martin",
+      "name_la": "Martinus",
+      "aliases_la": [],
       "ordinal": 4,
       "roman": "iv",
       "label_en": "Martin IV",
@@ -4210,6 +4656,8 @@
     {
       "id": "rp:honorius-iv",
       "name": "Honorius",
+      "name_la": "Honorius",
+      "aliases_la": [],
       "ordinal": 4,
       "roman": "iv",
       "label_en": "Honorius IV",
@@ -4231,8 +4679,10 @@
       "cdcf_person": "cdcf:person/pope-honorius-iv"
     },
     {
-      "id": "rp:nicholas-iv",
+      "id": "rp:nicolaus-iv",
       "name": "Nicholas",
+      "name_la": "Nicolaus",
+      "aliases_la": [],
       "ordinal": 4,
       "roman": "iv",
       "label_en": "Nicholas IV",
@@ -4253,8 +4703,12 @@
       "cdcf_person": "cdcf:person/pope-nicholas-iv"
     },
     {
-      "id": "rp:celestine-v",
+      "id": "rp:caelestinus-v",
       "name": "Celestine",
+      "name_la": "Caelestinus",
+      "aliases_la": [
+        "Coelestinus"
+      ],
       "ordinal": 5,
       "roman": "v",
       "label_en": "Celestine V",
@@ -4276,8 +4730,12 @@
       "cdcf_person": "cdcf:person/pope-celestine-v"
     },
     {
-      "id": "rp:boniface-viii",
+      "id": "rp:bonifatius-viii",
       "name": "Boniface",
+      "name_la": "Bonifatius",
+      "aliases_la": [
+        "Bonifacius"
+      ],
       "ordinal": 8,
       "roman": "viii",
       "label_en": "Boniface VIII",
@@ -4299,8 +4757,10 @@
       "cdcf_person": "cdcf:person/pope-boniface-viii"
     },
     {
-      "id": "rp:benedict-xi",
+      "id": "rp:benedictus-xi",
       "name": "Benedict",
+      "name_la": "Benedictus",
+      "aliases_la": [],
       "ordinal": 11,
       "roman": "xi",
       "label_en": "Benedict XI",
@@ -4322,8 +4782,10 @@
       "cdcf_person": "cdcf:person/pope-benedict-xi"
     },
     {
-      "id": "rp:clement-v",
+      "id": "rp:clemens-v",
       "name": "Clement",
+      "name_la": "Clemens",
+      "aliases_la": [],
       "ordinal": 5,
       "roman": "v",
       "label_en": "Clement V",
@@ -4345,8 +4807,10 @@
       "cdcf_person": "cdcf:person/pope-clement-v"
     },
     {
-      "id": "rp:john-xxii",
+      "id": "rp:ioannes-xxii",
       "name": "John",
+      "name_la": "Ioannes",
+      "aliases_la": [],
       "ordinal": 22,
       "roman": "xxii",
       "label_en": "John XXII",
@@ -4368,8 +4832,10 @@
       "cdcf_person": "cdcf:person/pope-john-xxii"
     },
     {
-      "id": "rp:benedict-xii",
+      "id": "rp:benedictus-xii",
       "name": "Benedict",
+      "name_la": "Benedictus",
+      "aliases_la": [],
       "ordinal": 12,
       "roman": "xii",
       "label_en": "Benedict XII",
@@ -4391,8 +4857,10 @@
       "cdcf_person": "cdcf:person/pope-benedict-xii"
     },
     {
-      "id": "rp:clement-vi",
+      "id": "rp:clemens-vi",
       "name": "Clement",
+      "name_la": "Clemens",
+      "aliases_la": [],
       "ordinal": 6,
       "roman": "vi",
       "label_en": "Clement VI",
@@ -4414,8 +4882,10 @@
       "cdcf_person": "cdcf:person/pope-clement-vi"
     },
     {
-      "id": "rp:innocent-vi",
+      "id": "rp:innocentius-vi",
       "name": "Innocent",
+      "name_la": "Innocentius",
+      "aliases_la": [],
       "ordinal": 6,
       "roman": "vi",
       "label_en": "Innocent VI",
@@ -4437,8 +4907,10 @@
       "cdcf_person": "cdcf:person/pope-innocent-vi"
     },
     {
-      "id": "rp:urban-v",
+      "id": "rp:urbanus-v",
       "name": "Urban",
+      "name_la": "Urbanus",
+      "aliases_la": [],
       "ordinal": 5,
       "roman": "v",
       "label_en": "Urban V",
@@ -4460,8 +4932,10 @@
       "cdcf_person": "cdcf:person/pope-urban-v"
     },
     {
-      "id": "rp:gregory-xi",
+      "id": "rp:gregorius-xi",
       "name": "Gregory",
+      "name_la": "Gregorius",
+      "aliases_la": [],
       "ordinal": 11,
       "roman": "xi",
       "label_en": "Gregory XI",
@@ -4483,8 +4957,10 @@
       "cdcf_person": "cdcf:person/pope-gregory-xi"
     },
     {
-      "id": "rp:urban-vi",
+      "id": "rp:urbanus-vi",
       "name": "Urban",
+      "name_la": "Urbanus",
+      "aliases_la": [],
       "ordinal": 6,
       "roman": "vi",
       "label_en": "Urban VI",
@@ -4506,8 +4982,12 @@
       "cdcf_person": "cdcf:person/pope-urban-vi"
     },
     {
-      "id": "rp:boniface-ix",
+      "id": "rp:bonifatius-ix",
       "name": "Boniface",
+      "name_la": "Bonifatius",
+      "aliases_la": [
+        "Bonifacius"
+      ],
       "ordinal": 9,
       "roman": "ix",
       "label_en": "Boniface IX",
@@ -4529,8 +5009,10 @@
       "cdcf_person": "cdcf:person/pope-boniface-ix"
     },
     {
-      "id": "rp:innocent-vii",
+      "id": "rp:innocentius-vii",
       "name": "Innocent",
+      "name_la": "Innocentius",
+      "aliases_la": [],
       "ordinal": 7,
       "roman": "vii",
       "label_en": "Innocent VII",
@@ -4552,8 +5034,10 @@
       "cdcf_person": "cdcf:person/pope-innocent-vii"
     },
     {
-      "id": "rp:gregory-xii",
+      "id": "rp:gregorius-xii",
       "name": "Gregory",
+      "name_la": "Gregorius",
+      "aliases_la": [],
       "ordinal": 12,
       "roman": "xii",
       "label_en": "Gregory XII",
@@ -4575,8 +5059,10 @@
       "cdcf_person": "cdcf:person/pope-gregory-xii"
     },
     {
-      "id": "rp:martin-v",
+      "id": "rp:martinus-v",
       "name": "Martin",
+      "name_la": "Martinus",
+      "aliases_la": [],
       "ordinal": 5,
       "roman": "v",
       "label_en": "Martin V",
@@ -4598,8 +5084,10 @@
       "cdcf_person": "cdcf:person/pope-martin-v"
     },
     {
-      "id": "rp:eugene-iv",
+      "id": "rp:eugenius-iv",
       "name": "Eugene",
+      "name_la": "Eugenius",
+      "aliases_la": [],
       "ordinal": 4,
       "roman": "iv",
       "label_en": "Eugene IV",
@@ -4621,8 +5109,10 @@
       "cdcf_person": "cdcf:person/pope-eugene-iv"
     },
     {
-      "id": "rp:nicholas-v",
+      "id": "rp:nicolaus-v",
       "name": "Nicholas",
+      "name_la": "Nicolaus",
+      "aliases_la": [],
       "ordinal": 5,
       "roman": "v",
       "label_en": "Nicholas V",
@@ -4644,8 +5134,13 @@
       "cdcf_person": "cdcf:person/pope-nicholas-v"
     },
     {
-      "id": "rp:callixtus-iii",
+      "id": "rp:callistus-iii",
       "name": "Callixtus",
+      "name_la": "Callistus",
+      "aliases_la": [
+        "Callixtus",
+        "Calixtus"
+      ],
       "ordinal": 3,
       "roman": "iii",
       "label_en": "Callixtus III",
@@ -4669,6 +5164,8 @@
     {
       "id": "rp:pius-ii",
       "name": "Pius",
+      "name_la": "Pius",
+      "aliases_la": [],
       "ordinal": 2,
       "roman": "ii",
       "label_en": "Pius II",
@@ -4690,8 +5187,10 @@
       "cdcf_person": "cdcf:person/pope-pius-ii"
     },
     {
-      "id": "rp:paul-ii",
+      "id": "rp:paulus-ii",
       "name": "Paul",
+      "name_la": "Paulus",
+      "aliases_la": [],
       "ordinal": 2,
       "roman": "ii",
       "label_en": "Paul II",
@@ -4713,8 +5212,12 @@
       "cdcf_person": "cdcf:person/pope-paul-ii"
     },
     {
-      "id": "rp:sixtus-iv",
+      "id": "rp:xystus-iv",
       "name": "Sixtus",
+      "name_la": "Xystus",
+      "aliases_la": [
+        "Sixtus"
+      ],
       "ordinal": 4,
       "roman": "iv",
       "label_en": "Sixtus IV",
@@ -4734,8 +5237,10 @@
       "cdcf_person": "cdcf:person/pope-sixtus-iv"
     },
     {
-      "id": "rp:innocent-viii",
+      "id": "rp:innocentius-viii",
       "name": "Innocent",
+      "name_la": "Innocentius",
+      "aliases_la": [],
       "ordinal": 8,
       "roman": "viii",
       "label_en": "Innocent VIII",
@@ -4759,6 +5264,8 @@
     {
       "id": "rp:alexander-vi",
       "name": "Alexander",
+      "name_la": "Alexander",
+      "aliases_la": [],
       "ordinal": 6,
       "roman": "vi",
       "label_en": "Alexander VI",
@@ -4782,6 +5289,8 @@
     {
       "id": "rp:pius-iii",
       "name": "Pius",
+      "name_la": "Pius",
+      "aliases_la": [],
       "ordinal": 3,
       "roman": "iii",
       "label_en": "Pius III",
@@ -4801,8 +5310,10 @@
       "cdcf_person": "cdcf:person/pope-pius-iii"
     },
     {
-      "id": "rp:julius-ii",
+      "id": "rp:iulius-ii",
       "name": "Julius",
+      "name_la": "Iulius",
+      "aliases_la": [],
       "ordinal": 2,
       "roman": "ii",
       "label_en": "Julius II",
@@ -4826,6 +5337,8 @@
     {
       "id": "rp:leo-x",
       "name": "Leo",
+      "name_la": "Leo",
+      "aliases_la": [],
       "ordinal": 10,
       "roman": "x",
       "label_en": "Leo X",
@@ -4847,8 +5360,12 @@
       "cdcf_person": "cdcf:person/pope-leo-x"
     },
     {
-      "id": "rp:adrian-vi",
+      "id": "rp:hadrianus-vi",
       "name": "Adrian",
+      "name_la": "Hadrianus",
+      "aliases_la": [
+        "Adrianus"
+      ],
       "ordinal": 6,
       "roman": "vi",
       "label_en": "Adrian VI",
@@ -4870,8 +5387,10 @@
       "cdcf_person": "cdcf:person/pope-adrian-vi"
     },
     {
-      "id": "rp:clement-vii",
+      "id": "rp:clemens-vii",
       "name": "Clement",
+      "name_la": "Clemens",
+      "aliases_la": [],
       "ordinal": 7,
       "roman": "vii",
       "label_en": "Clement VII",
@@ -4893,8 +5412,10 @@
       "cdcf_person": "cdcf:person/pope-clement-vii"
     },
     {
-      "id": "rp:paul-iii",
+      "id": "rp:paulus-iii",
       "name": "Paul",
+      "name_la": "Paulus",
+      "aliases_la": [],
       "ordinal": 3,
       "roman": "iii",
       "label_en": "Paul III",
@@ -4916,8 +5437,10 @@
       "cdcf_person": "cdcf:person/pope-paul-iii"
     },
     {
-      "id": "rp:julius-iii",
+      "id": "rp:iulius-iii",
       "name": "Julius",
+      "name_la": "Iulius",
+      "aliases_la": [],
       "ordinal": 3,
       "roman": "iii",
       "label_en": "Julius III",
@@ -4941,6 +5464,8 @@
     {
       "id": "rp:marcellus-ii",
       "name": "Marcellus",
+      "name_la": "Marcellus",
+      "aliases_la": [],
       "ordinal": 2,
       "roman": "ii",
       "label_en": "Marcellus II",
@@ -4962,8 +5487,10 @@
       "cdcf_person": "cdcf:person/pope-marcellus-ii"
     },
     {
-      "id": "rp:paul-iv",
+      "id": "rp:paulus-iv",
       "name": "Paul",
+      "name_la": "Paulus",
+      "aliases_la": [],
       "ordinal": 4,
       "roman": "iv",
       "label_en": "Paul IV",
@@ -4987,6 +5514,8 @@
     {
       "id": "rp:pius-iv",
       "name": "Pius",
+      "name_la": "Pius",
+      "aliases_la": [],
       "ordinal": 4,
       "roman": "iv",
       "label_en": "Pius IV",
@@ -5010,6 +5539,8 @@
     {
       "id": "rp:pius-v",
       "name": "Pius",
+      "name_la": "Pius",
+      "aliases_la": [],
       "ordinal": 5,
       "roman": "v",
       "label_en": "Pius V",
@@ -5031,8 +5562,10 @@
       "cdcf_person": "cdcf:person/pope-pius-v"
     },
     {
-      "id": "rp:gregory-xiii",
+      "id": "rp:gregorius-xiii",
       "name": "Gregory",
+      "name_la": "Gregorius",
+      "aliases_la": [],
       "ordinal": 13,
       "roman": "xiii",
       "label_en": "Gregory XIII",
@@ -5054,8 +5587,12 @@
       "cdcf_person": "cdcf:person/pope-gregory-xiii"
     },
     {
-      "id": "rp:sixtus-v",
+      "id": "rp:xystus-v",
       "name": "Sixtus",
+      "name_la": "Xystus",
+      "aliases_la": [
+        "Sixtus"
+      ],
       "ordinal": 5,
       "roman": "v",
       "label_en": "Sixtus V",
@@ -5077,8 +5614,10 @@
       "cdcf_person": "cdcf:person/pope-sixtus-v"
     },
     {
-      "id": "rp:urban-vii",
+      "id": "rp:urbanus-vii",
       "name": "Urban",
+      "name_la": "Urbanus",
+      "aliases_la": [],
       "ordinal": 7,
       "roman": "vii",
       "label_en": "Urban VII",
@@ -5099,8 +5638,10 @@
       "cdcf_person": "cdcf:person/pope-urban-vii"
     },
     {
-      "id": "rp:gregory-xiv",
+      "id": "rp:gregorius-xiv",
       "name": "Gregory",
+      "name_la": "Gregorius",
+      "aliases_la": [],
       "ordinal": 14,
       "roman": "xiv",
       "label_en": "Gregory XIV",
@@ -5122,8 +5663,10 @@
       "cdcf_person": "cdcf:person/pope-gregory-xiv"
     },
     {
-      "id": "rp:innocent-ix",
+      "id": "rp:innocentius-ix",
       "name": "Innocent",
+      "name_la": "Innocentius",
+      "aliases_la": [],
       "ordinal": 9,
       "roman": "ix",
       "label_en": "Innocent IX",
@@ -5145,8 +5688,10 @@
       "cdcf_person": "cdcf:person/pope-innocent-ix"
     },
     {
-      "id": "rp:clement-viii",
+      "id": "rp:clemens-viii",
       "name": "Clement",
+      "name_la": "Clemens",
+      "aliases_la": [],
       "ordinal": 8,
       "roman": "viii",
       "label_en": "Clement VIII",
@@ -5170,6 +5715,8 @@
     {
       "id": "rp:leo-xi",
       "name": "Leo",
+      "name_la": "Leo",
+      "aliases_la": [],
       "ordinal": 11,
       "roman": "xi",
       "label_en": "Leo XI",
@@ -5191,8 +5738,10 @@
       "cdcf_person": "cdcf:person/pope-leo-xi"
     },
     {
-      "id": "rp:paul-v",
+      "id": "rp:paulus-v",
       "name": "Paul",
+      "name_la": "Paulus",
+      "aliases_la": [],
       "ordinal": 5,
       "roman": "v",
       "label_en": "Paul V",
@@ -5214,8 +5763,10 @@
       "cdcf_person": "cdcf:person/pope-paul-v"
     },
     {
-      "id": "rp:gregory-xv",
+      "id": "rp:gregorius-xv",
       "name": "Gregory",
+      "name_la": "Gregorius",
+      "aliases_la": [],
       "ordinal": 15,
       "roman": "xv",
       "label_en": "Gregory XV",
@@ -5237,8 +5788,10 @@
       "cdcf_person": "cdcf:person/pope-gregory-xv"
     },
     {
-      "id": "rp:urban-viii",
+      "id": "rp:urbanus-viii",
       "name": "Urban",
+      "name_la": "Urbanus",
+      "aliases_la": [],
       "ordinal": 8,
       "roman": "viii",
       "label_en": "Urban VIII",
@@ -5260,8 +5813,10 @@
       "cdcf_person": "cdcf:person/pope-urban-viii"
     },
     {
-      "id": "rp:innocent-x",
+      "id": "rp:innocentius-x",
       "name": "Innocent",
+      "name_la": "Innocentius",
+      "aliases_la": [],
       "ordinal": 10,
       "roman": "x",
       "label_en": "Innocent X",
@@ -5285,6 +5840,8 @@
     {
       "id": "rp:alexander-vii",
       "name": "Alexander",
+      "name_la": "Alexander",
+      "aliases_la": [],
       "ordinal": 7,
       "roman": "vii",
       "label_en": "Alexander VII",
@@ -5306,8 +5863,10 @@
       "cdcf_person": "cdcf:person/pope-alexander-vii"
     },
     {
-      "id": "rp:clement-ix",
+      "id": "rp:clemens-ix",
       "name": "Clement",
+      "name_la": "Clemens",
+      "aliases_la": [],
       "ordinal": 9,
       "roman": "ix",
       "label_en": "Clement IX",
@@ -5329,8 +5888,10 @@
       "cdcf_person": "cdcf:person/pope-clement-ix"
     },
     {
-      "id": "rp:clement-x",
+      "id": "rp:clemens-x",
       "name": "Clement",
+      "name_la": "Clemens",
+      "aliases_la": [],
       "ordinal": 10,
       "roman": "x",
       "label_en": "Clement X",
@@ -5352,8 +5913,10 @@
       "cdcf_person": "cdcf:person/pope-clement-x"
     },
     {
-      "id": "rp:innocent-xi",
+      "id": "rp:innocentius-xi",
       "name": "Innocent",
+      "name_la": "Innocentius",
+      "aliases_la": [],
       "ordinal": 11,
       "roman": "xi",
       "label_en": "Innocent XI",
@@ -5377,6 +5940,8 @@
     {
       "id": "rp:alexander-viii",
       "name": "Alexander",
+      "name_la": "Alexander",
+      "aliases_la": [],
       "ordinal": 8,
       "roman": "viii",
       "label_en": "Alexander VIII",
@@ -5398,8 +5963,10 @@
       "cdcf_person": "cdcf:person/pope-alexander-viii"
     },
     {
-      "id": "rp:innocent-xii",
+      "id": "rp:innocentius-xii",
       "name": "Innocent",
+      "name_la": "Innocentius",
+      "aliases_la": [],
       "ordinal": 12,
       "roman": "xii",
       "label_en": "Innocent XII",
@@ -5421,8 +5988,10 @@
       "cdcf_person": "cdcf:person/pope-innocent-xii"
     },
     {
-      "id": "rp:clement-xi",
+      "id": "rp:clemens-xi",
       "name": "Clement",
+      "name_la": "Clemens",
+      "aliases_la": [],
       "ordinal": 11,
       "roman": "xi",
       "label_en": "Clement XI",
@@ -5442,8 +6011,10 @@
       "cdcf_person": "cdcf:person/pope-clement-xi"
     },
     {
-      "id": "rp:innocent-xiii",
+      "id": "rp:innocentius-xiii",
       "name": "Innocent",
+      "name_la": "Innocentius",
+      "aliases_la": [],
       "ordinal": 13,
       "roman": "xiii",
       "label_en": "Innocent XIII",
@@ -5465,8 +6036,10 @@
       "cdcf_person": "cdcf:person/pope-innocent-xiii"
     },
     {
-      "id": "rp:benedict-xiii",
+      "id": "rp:benedictus-xiii",
       "name": "Benedict",
+      "name_la": "Benedictus",
+      "aliases_la": [],
       "ordinal": 13,
       "roman": "xiii",
       "label_en": "Benedict XIII",
@@ -5488,8 +6061,10 @@
       "cdcf_person": "cdcf:person/pope-benedict-xiii"
     },
     {
-      "id": "rp:clement-xii",
+      "id": "rp:clemens-xii",
       "name": "Clement",
+      "name_la": "Clemens",
+      "aliases_la": [],
       "ordinal": 12,
       "roman": "xii",
       "label_en": "Clement XII",
@@ -5511,8 +6086,10 @@
       "cdcf_person": "cdcf:person/pope-clement-xii"
     },
     {
-      "id": "rp:benedict-xiv",
+      "id": "rp:benedictus-xiv",
       "name": "Benedict",
+      "name_la": "Benedictus",
+      "aliases_la": [],
       "ordinal": 14,
       "roman": "xiv",
       "label_en": "Benedict XIV",
@@ -5534,8 +6111,10 @@
       "cdcf_person": "cdcf:person/pope-benedict-xiv"
     },
     {
-      "id": "rp:clement-xiii",
+      "id": "rp:clemens-xiii",
       "name": "Clement",
+      "name_la": "Clemens",
+      "aliases_la": [],
       "ordinal": 13,
       "roman": "xiii",
       "label_en": "Clement XIII",
@@ -5557,8 +6136,10 @@
       "cdcf_person": "cdcf:person/pope-clement-xiii"
     },
     {
-      "id": "rp:clement-xiv",
+      "id": "rp:clemens-xiv",
       "name": "Clement",
+      "name_la": "Clemens",
+      "aliases_la": [],
       "ordinal": 14,
       "roman": "xiv",
       "label_en": "Clement XIV",
@@ -5580,6 +6161,8 @@
     {
       "id": "rp:pius-vi",
       "name": "Pius",
+      "name_la": "Pius",
+      "aliases_la": [],
       "ordinal": 6,
       "roman": "vi",
       "label_en": "Pius VI",
@@ -5603,6 +6186,8 @@
     {
       "id": "rp:pius-vii",
       "name": "Pius",
+      "name_la": "Pius",
+      "aliases_la": [],
       "ordinal": 7,
       "roman": "vii",
       "label_en": "Pius VII",
@@ -5626,6 +6211,8 @@
     {
       "id": "rp:leo-xii",
       "name": "Leo",
+      "name_la": "Leo",
+      "aliases_la": [],
       "ordinal": 12,
       "roman": "xii",
       "label_en": "Leo XII",
@@ -5649,6 +6236,8 @@
     {
       "id": "rp:pius-viii",
       "name": "Pius",
+      "name_la": "Pius",
+      "aliases_la": [],
       "ordinal": 8,
       "roman": "viii",
       "label_en": "Pius VIII",
@@ -5670,8 +6259,10 @@
       "cdcf_person": "cdcf:person/pope-pius-viii"
     },
     {
-      "id": "rp:gregory-xvi",
+      "id": "rp:gregorius-xvi",
       "name": "Gregory",
+      "name_la": "Gregorius",
+      "aliases_la": [],
       "ordinal": 16,
       "roman": "xvi",
       "label_en": "Gregory XVI",
@@ -5695,6 +6286,8 @@
     {
       "id": "rp:pius-ix",
       "name": "Pius",
+      "name_la": "Pius",
+      "aliases_la": [],
       "ordinal": 9,
       "roman": "ix",
       "label_en": "Pius IX",
@@ -5718,6 +6311,8 @@
     {
       "id": "rp:leo-xiii",
       "name": "Leo",
+      "name_la": "Leo",
+      "aliases_la": [],
       "ordinal": 13,
       "roman": "xiii",
       "label_en": "Leo XIII",
@@ -5741,6 +6336,8 @@
     {
       "id": "rp:pius-x",
       "name": "Pius",
+      "name_la": "Pius",
+      "aliases_la": [],
       "ordinal": 10,
       "roman": "x",
       "label_en": "Pius X",
@@ -5762,8 +6359,10 @@
       "cdcf_person": "cdcf:person/pope-pius-x"
     },
     {
-      "id": "rp:benedict-xv",
+      "id": "rp:benedictus-xv",
       "name": "Benedict",
+      "name_la": "Benedictus",
+      "aliases_la": [],
       "ordinal": 15,
       "roman": "xv",
       "label_en": "Benedict XV",
@@ -5788,6 +6387,8 @@
     {
       "id": "rp:pius-xi",
       "name": "Pius",
+      "name_la": "Pius",
+      "aliases_la": [],
       "ordinal": 11,
       "roman": "xi",
       "label_en": "Pius XI",
@@ -5811,6 +6412,8 @@
     {
       "id": "rp:pius-xii",
       "name": "Pius",
+      "name_la": "Pius",
+      "aliases_la": [],
       "ordinal": 12,
       "roman": "xii",
       "label_en": "Pius XII",
@@ -5832,8 +6435,10 @@
       "cdcf_person": "cdcf:person/pope-pius-xii"
     },
     {
-      "id": "rp:john-xxiii",
+      "id": "rp:ioannes-xxiii",
       "name": "John",
+      "name_la": "Ioannes",
+      "aliases_la": [],
       "ordinal": 23,
       "roman": "xxiii",
       "label_en": "John XXIII",
@@ -5855,8 +6460,10 @@
       "cdcf_person": "cdcf:person/pope-john-xxiii"
     },
     {
-      "id": "rp:paul-vi",
+      "id": "rp:paulus-vi",
       "name": "Paul",
+      "name_la": "Paulus",
+      "aliases_la": [],
       "ordinal": 6,
       "roman": "vi",
       "label_en": "Paul VI",
@@ -5878,8 +6485,10 @@
       "cdcf_person": "cdcf:person/pope-paul-vi"
     },
     {
-      "id": "rp:john-paul-i",
+      "id": "rp:ioannes-paulus-i",
       "name": "John Paul",
+      "name_la": "Ioannes Paulus",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "John Paul I",
@@ -5901,8 +6510,10 @@
       "cdcf_person": "cdcf:person/pope-john-paul-i"
     },
     {
-      "id": "rp:john-paul-ii",
+      "id": "rp:ioannes-paulus-ii",
       "name": "John Paul",
+      "name_la": "Ioannes Paulus",
+      "aliases_la": [],
       "ordinal": 2,
       "roman": "ii",
       "label_en": "John Paul II",
@@ -5924,8 +6535,10 @@
       "cdcf_person": "cdcf:person/pope-john-paul-ii"
     },
     {
-      "id": "rp:benedict-xvi",
+      "id": "rp:benedictus-xvi",
       "name": "Benedict",
+      "name_la": "Benedictus",
+      "aliases_la": [],
       "ordinal": 16,
       "roman": "xvi",
       "label_en": "Benedict XVI",
@@ -5947,8 +6560,10 @@
       "cdcf_person": "cdcf:person/pope-benedict-xvi"
     },
     {
-      "id": "rp:francis-i",
+      "id": "rp:franciscus-i",
       "name": "Francis",
+      "name_la": "Franciscus",
+      "aliases_la": [],
       "ordinal": 1,
       "roman": "i",
       "label_en": "Francis",
@@ -5972,6 +6587,8 @@
     {
       "id": "rp:leo-xiv",
       "name": "Leo",
+      "name_la": "Leo",
+      "aliases_la": [],
       "ordinal": 14,
       "roman": "xiv",
       "label_en": "Leo XIV",
