@@ -84,7 +84,7 @@ Examples: `rp:linus-i`, `rp:gregorius-i`, `rp:ioannes-paulus-ii`,
 
 ```abnf
 rp-id       = "rp:" pontiff-key
-pontiff-key = "peter" / named-key
+pontiff-key = "petrus" / named-key
 named-key   = name HYPHEN roman
 name        = name-seg *(HYPHEN name-seg)
 name-seg    = 1*ALPHA
